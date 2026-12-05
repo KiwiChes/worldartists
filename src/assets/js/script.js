@@ -32,15 +32,62 @@ var SESSION = {};
 
 function clearExplrCache() {
     var theme = window.localStorage.getItem("theme");
-    window.localStorage.clear();
-    window.localStorage.setItem("theme", theme);
+    clearMapLocalCache();
+    if (theme !== null) window.localStorage.setItem("theme", theme);
 
     announcer.announce("Cleared artist cache, reloading page...");
 
     return localforage.clear();
 }
 
+// Manual assignments are user data, not cache data. Never delete them on refresh.
+function clearMapLocalCache() {
+    ["cached_users", "countryCountObj", "noCountryArtistsProgress", "user_tags", "countries"].forEach(function(key) {
+        window.localStorage.removeItem(key);
+    });
+}
+
 var countryCountObj = {};
+
+// Reconcile all previously unmapped or manually assigned artists against saved local tags.
+// Automatic country matches always win. Keep the undefined bucket for search/export compatibility.
+script.reconcileLocalCountries = function() {
+    const user = SESSION.name;
+    const next = {};
+    Object.keys(countryCountObj).forEach(function(id) {
+        const profiles = countryCountObj[id];
+        (profiles[user] || []).forEach(function(artist) {
+            let row = artist;
+            if (!artist.id || artist.localCountry) {
+                const local = noCountries.getLocalCountry(artist.artist);
+                row = Object.assign({}, artist);
+                delete row.id; delete row.country; delete row.tag; delete row.name; delete row.localCountry;
+                if (local) Object.assign(row, local);
+            }
+            const key = String(row.id);
+            if (!next[key]) next[key] = [];
+            next[key].push(row);
+        });
+    });
+    Object.keys(countryCountObj).forEach(function(id) {
+        delete countryCountObj[id][user];
+        if (!Object.keys(countryCountObj[id]).length) delete countryCountObj[id];
+    });
+    Object.keys(next).forEach(function(id) {
+        countryCountObj[id] = countryCountObj[id] || {};
+        countryCountObj[id][user] = next[id];
+    });
+    return next;
+};
+
+script.canEditLocalCountries = function() { return loadingReady; };
+script.localCountriesChanged = function() {
+    const next = script.reconcileLocalCountries();
+    try { window.localStorage.countryCountObj = JSON.stringify(countryCountObj); }
+    catch (err) { console.warn("Could not update cached map; local tags are still saved.", err); }
+    map.replaceArtists(next);
+    noCountries.setArtistsWithNoCountry(next.undefined || []);
+};
 
 (function () {
     // user = prompt("Input your user name, get top 20 artists")
@@ -371,9 +418,8 @@ var countryCountObj = {};
             console.info("No new artists on last.fm!");
             countryCountObj = JSON.parse(window.localStorage.countryCountObj);
 
-            localforage.getItem("no_countries", function (err, val) {
-                noCountries.addArtistsWithNoCountry(val || []);
-            });
+            const cachedMap = script.reconcileLocalCountries();
+            noCountries.setArtistsWithNoCountry(cachedMap.undefined || []);
 
             // Get number of artists for screenshot etc.
             api.lastfm.send("library.getartists", [
@@ -386,17 +432,13 @@ var countryCountObj = {};
                 });
 
             setTimeout(function () {
-                map.addArtists(
-                    Object.keys(countryCountObj).reduce((acc, countryId) => ({
-                        ...acc,
-                        [countryId]: countryCountObj[countryId][SESSION.name]
-                    }), {}));
+                map.addArtists(cachedMap);
                 end();
             }, 1000)
         } else {
             // Save theme
             var theme = window.localStorage.theme;
-            window.localStorage.clear();
+            clearMapLocalCache();
             if (theme) {
                 window.localStorage.theme = theme;
             }
@@ -406,6 +448,7 @@ var countryCountObj = {};
 
     var end = function () {
         loadingReady = true;
+        noCountries.refresh();
 
         // Screen reader status update
         clearInterval(announcementIntervalId);
@@ -495,7 +538,7 @@ var countryCountObj = {};
         }
         user = param;
         SESSION.name = param;
-        Promise.all([CACHED_NO_COUNTRIES_PROMISE, STORED_ARTISTS_PROMISE]).then(() => begin());
+        Promise.all([CACHED_NO_COUNTRIES_PROMISE, STORED_ARTISTS_PROMISE, api.ready]).then(() => begin());
     } else {
         d3.select("#welcome-container").style("visibility", "visible");
         d3.select("#randomCountry").html(randomcountrylist[Math.floor(Math.random() * (randomcountrylist.length))] + "?")
@@ -508,12 +551,7 @@ var countryCountObj = {};
 })();
 
 script.getCurrentData = function () {
-    if (loadingReady) {
-        return JSON.parse(window.localStorage.getItem('countryCountObj'));;
-    } else {
-        return countryCountObj;
-    }
-
+    return countryCountObj;
 }
 
 script.getLoadingStatus = function () {
