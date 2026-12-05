@@ -1333,7 +1333,7 @@ function getCountryCenter(countryTopoData) {
     countryScore = 0;
 
     d3.keys(countryCount).forEach(function (id) {
-      countryScore = countryScore + 1;
+      if (id !== "undefined" && id !== "null" && countryCount[id].length) countryScore = countryScore + 1;
     })
 
     if (topo) redraw();
@@ -1347,6 +1347,12 @@ function getCountryCenter(countryTopoData) {
     putCountryCount(newArtistsByCountry);
     animateCountries(newArtistsByCountry);
   }
+
+  // Local tag edits replace the current map snapshot instead of appending duplicates.
+  map.replaceArtists = function (newArtistsByCountry) {
+    countryCount = {};
+    putCountryCount(newArtistsByCountry);
+  };
 
   map.getCountryCenter = getCountryCenter;
 
