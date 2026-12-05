@@ -1,156 +1,144 @@
 var api = api || {};
 
 api.lastfm = {};
-api.lastfm.key = "865b1653dbe200905a5b75d9d839467a";
 api.lastfm.url = "https://ws.audioscrobbler.com/2.0/";
 
 (function (api) {
-	let keyI = 0;
-	let keys = [
-		// https://gitlab.gnome.org/World/lollypop/blob/master/lollypop/lastfm.py
-		"7a9619a850ccf7377c46cf233c51e3c6",
-		
-		// https://github.com/ampache/ampache/issues/1694
-		"13893ba930c63b1b2cbe21441dc7f550",
+    const storageKey = "worldartists.lastfm.key";
+    let key;
+    let prompted = false;
+    let keyRejected = false;
+    let queue = [];
+    let active = 0;
+    let nextStart = 0;
+    let timer = null;
+    const spacing = 350; // Conservative request spacing for a single key.
+    const maxActive = 4;
 
-		// https://www.reddit.com/r/lastfm/comments/3okkij/cant_create_lastfm_api_key/
-		"4cb074e4b8ec4ee9ad3eb37d6f7eb240",
+    function getKey() {
+        if (prompted) return key;
+        prompted = true;
+        try { key = window.sessionStorage.getItem(storageKey); } catch (e) {}
+        if (!key) {
+            key = (window.prompt("Enter your personal Last.fm API key (not the shared secret). It will be remembered for this browser tab.") || "").trim();
+            if (key) {
+                try { window.sessionStorage.setItem(storageKey, key); } catch (e) {}
+            }
+        }
+        if (!key) window.alert("An API key is required. Reload the page to enter your key.");
+        return key;
+    }
 
-		// https://www.w3resource.com/API/last.fm/tutorial.php
-		"4a9f5581a9cdf20a699f540ac52a95c9",
+    function rejectKey() {
+        if (keyRejected) return;
+        keyRejected = true;
+        try { window.sessionStorage.removeItem(storageKey); } catch (e) {}
+        window.alert("Last.fm rejected your API key. Verify your key and API access, then reload to try again.");
+    }
 
-		// https://www.reddit.com/r/lastfm/comments/3l3cae/cant_get_a_lastfm_api_key/
-		"57ee3318536b23ee81d6b27e36997cde",
+    function pump() {
+        if (timer !== null || active >= maxActive || !queue.length) return;
+        const wait = Math.max(0, nextStart - Date.now());
+        timer = setTimeout(function () {
+            timer = null;
+            const job = queue.shift();
+            if (job && !job.cancelled) {
+                active++;
+                nextStart = Date.now() + spacing;
+                job.run(function () { active--; pump(); });
+            }
+            pump();
+        }, wait);
+    }
 
-		// original explr api key
-		"865b1653dbe200905a5b75d9d839467a",
+    api.lastfm.send = function (method, options, callback, retries) {
+        const apiKey = getKey();
+        const maxRetries = retries === undefined ? 3 : Math.min(3, Math.max(0, retries));
+        let cancelled = false;
+        let finished = false;
+        let xhr = null;
+        let retryTimer = null;
+        let cancelActive = null;
+        let job = null;
 
-		// https://www.w3resource.com/API/last.fm/example.html
-		"68b2125fd8f8fbadeb2195e551f32bc4",
+        function finish(error, data) {
+            if (cancelled || finished) return;
+            finished = true;
+            callback(error, data);
+        }
 
-		// https://rstudio-pubs-static.s3.amazonaws.com/236264_81312ba4d795474c8641dd0e2af83cba.html
-		"1ba315d4d1673bbf88aed473f1917306"
-	];
-	let keyInfo = window.keyInfo = {};
-	keys.forEach(k => keyInfo[k] = { success: 0, fails: 0, total: 0 });
-
-	let rotateKey = function () {
-		let avgErrors = keys.reduce((avg, k, i, arr) => avg + keyInfo[k].fails / arr.length, 0);
-		let bestKeys = keys.filter(k => keyInfo[k].fails <= avgErrors);
-		bestKeys = bestKeys.length ? bestKeys : keys;
-		let key = bestKeys[++keyI % bestKeys.length];
-
-		// console.log({ key, avgErrors, bestKeys });
-
-		return key;
-	}
-
-	let setKeyInfo = function (key, success) {
-		keyInfo[key].total++;
-		keyInfo[key].success += success ? 1 : 0;
-		keyInfo[key].fails += success ? 0 : 1;
-	}
-
-	/**
-	* Send an API call to last.fm
-	* @param {String} method    The method name (e.g. "library.getartists")
-	* @param {Array} options    An array of tuples (arrays with two elements)
-	                            with options for the request: ["key", "value"]
-	* @param {Function} callback    The callback function to call with the data
-	                                returned from the request. Takes two arguments,
-	                                error and data (callback(error, data))
-	*/
-	api.lastfm.send = function (method, options, callback, retries) {
-		let getUrl = (apiKey) => {
-			let _url = api.lastfm.url + "?" + "method=" + method + "&api_key=" +
-				apiKey + "&format=json";
-
-			options.forEach(function (el) {
-				_url += "&" + el[0] + "=" +
-					(el[1] + "")
-					.replace("&", "%26")
-					.replace("/", "%2F")
-					.replace("+", "%2B")
-					.replace("\\", "%5C");
-			});
-
-			return _url;
-		};
-
-		retries = undefined === retries ? 10 : retries
-		let xhr, gotResponse, aborted = false;
-
-		function tryGet(tries, cb) {
-			let _key = rotateKey();
-			xhr = d3.json(getUrl(_key), function (e, d) {
-				if (aborted) {
-					clearTimeout(timeout);
-					return;
-				}
-
-				if (e) { // we got an actual server error: 4xx, 5xx
-					d = JSON.parse(e.response);
-					// now e and d are the same
-				} else if (d.error) {
-					// we got 200 BUT it's an error
-					e = d;
-				}
-
-				if (e) {
-					setKeyInfo(_key, false);
-
-					let errInfo = {
-						method: method,
-						errorCode: e && e.error,
-						try: tries,
-						options: options,
-						key: _key,
-						message: e.message || JSON.parse(e.response)?.message,
-					};
-					// alert("ERROR");
-					if (tries < retries) {
-						console.warn("Retry request: ", errInfo);
-						setTimeout(tryGet.bind(null, tries + 1, cb), tries * 3000);
-						return;
-					}
-
-					if (tries >= retries) {
-						console.warn("Retry failed after " + retries + " attempts, will stop trying.", errInfo);
-						clearTimeout(timeout);
-						aborted = true;
-						e = "ERROR";
-						d = {
-							error: "Took to long to respond"
-						};
-					}
-				} else {
-					setKeyInfo(_key, true);
-				}
-
-				gotResponse = true;
-				cb(e, d);
-			});
-		}
-
-		tryGet(0, callback);
-
-		// Abort if the request takes too long - it sometimes ballar ur and fails after a minute :(
-		let timeout = setTimeout(function () {
-			if (!gotResponse) {
-				//console.log("GET " + url + " took to long, aborting");
-				xhr.abort();
-				callback("ERROR", {
-					error: "Took to long to respond"
-				});
-			}
-		}, 20000);
-
-		return {
-			abort: function () {
-				aborted = true;
-				xhr.abort();
-			}
-		};
-	}
-
+        function enqueue(attempt) {
+            if (cancelled || finished) return;
+            job = { cancelled: false, run: function (release) {
+                if (cancelled || !apiKey || keyRejected) {
+                    release();
+                    const error = { error: 10, message: "A valid Last.fm API key is required." };
+                    finish(error, error);
+                    return;
+                }
+                const params = [["method", method], ["api_key", apiKey], ["format", "json"]].concat(options);
+                const url = api.lastfm.url + "?" + params.map(function (pair) {
+                    return encodeURIComponent(pair[0]) + "=" + encodeURIComponent(String(pair[1]));
+                }).join("&");
+                let settled = false;
+                let timeout;
+                function settle(error, data, status) {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timeout);
+                    xhr = null;
+                    cancelActive = null;
+                    if (error && (Number(error.error) === 10 || Number(error.error) === 26 || Number(error.error) === 4 || status === 401 || status === 403)) rejectKey();
+                    const rateLimited = error && (Number(error.error) === 29 || status === 429);
+                    const delay = rateLimited ? 10000 * (attempt + 1) : 2000 * (attempt + 1);
+                    if (rateLimited) nextStart = Math.max(nextStart, Date.now() + delay);
+                    release();
+                    if (cancelled) return;
+                    if (!error) { finish(null, data); return; }
+                    const transient = rateLimited || status === 0 || status >= 500 || [8, 11, 16].includes(Number(error.error));
+                    if (!keyRejected && transient && attempt < maxRetries) {
+                        retryTimer = setTimeout(function () { enqueue(attempt + 1); }, delay);
+                    } else {
+                        console.warn("Last.fm request failed:", method, error.error, error.message);
+                        finish(error, data || error);
+                    }
+                }
+                cancelActive = function () {
+                    const request = xhr;
+                    settle({ error: "aborted", message: "Request cancelled." }, null, 0);
+                    if (request) request.abort();
+                };
+                timeout = setTimeout(function () {
+                    const request = xhr;
+                    settle({ error: "timeout", message: "Last.fm took too long to respond." }, null, 0);
+                    if (request) request.abort();
+                }, 20000);
+                xhr = d3.json(url, function (error, data) {
+                    if (settled) return;
+                    const status = error ? Number(error.status || 0) : 200;
+                    if (error) {
+                        let body;
+                        try { body = JSON.parse(error.responseText || error.response); } catch (e) {}
+                        const failure = body && body.error ? body : { error: status || "network", message: "Last.fm HTTP/network error." };
+                        settle(failure, failure, status);
+                    } else if (data && data.error) {
+                        settle(data, data, status);
+                    } else if (data == null) {
+                        settle({ error: "empty", message: "Empty Last.fm response." }, null, 0);
+                    } else {
+                        settle(null, data, status);
+                    }
+                });
+            }};
+            queue.push(job);
+            pump();
+        }
+        enqueue(0);
+        return { abort: function () {
+            cancelled = true;
+            if (job) job.cancelled = true;
+            clearTimeout(retryTimer);
+            if (cancelActive) cancelActive();
+        }};
+    };
 })(api);
