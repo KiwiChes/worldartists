@@ -1,153 +1,168 @@
-const noCountries = noCountries || {};
-
+var noCountries = noCountries || {};
 var listOfArtistsWithNoCountry = [];
 
-var saveToStorage = function (key, object, cb) {
-    localforage.setItem(key, object, cb || function () {});
-}
+(function () {
+    const storageKey = "worldartists.local-country-tags.v1";
+    noCountries.localTagsKey = storageKey;
+    let initialized = false;
+    let dialog, unmappedList, savedList, status, hideChecked;
+    let editor = null;
+    const artistKey = name => name.toLowerCase();
 
-function sortArtists(data, method) {
-    if (method === "scrobbles")
-        return data.sort((a, b) => b.playcount - a.playcount);
-    else if (method === "name")
-        return data.sort((a, b) => a.artist.localeCompare(b.artist));
-}
-
-var addArtistsWithNoCountry = function (data) {
-    listOfArtistsWithNoCountry = listOfArtistsWithNoCountry.concat(data);
-    saveToStorage("no_countries", listOfArtistsWithNoCountry);
-
-    function handleCheckboxChange() {
-        let artistName = this.id;
-        let checked = this.checked;
-        let artistsState = JSON.parse(localStorage.getItem('noCountryArtistsProgress')) || {};
-        artistsState[artistName] = { artistName, checked };
-        localStorage.setItem('noCountryArtistsProgress', JSON.stringify(artistsState));
-        // If you just checked and the filter is on, remove the artist from the DOM
-        if (checked && document.querySelector("#hide-checked")?.checked) {
-            this.parentNode.style.display = 'none';
-            let nextCheckbox = this.parentNode.nextElementSibling.querySelector('input');
-            if (nextCheckbox) {
-                nextCheckbox.focus();
-            }
-        }
-        // get the label element for the filter checked checkbox
-        let filterCheckedLabel = document.querySelector("label[for='hide-checked']");
-        // Update the label to include the number of checked artists
-        filterCheckedLabel.innerHTML = `Hide checked artists (${document.querySelectorAll("dialog[open] ul li input[type='checkbox']:checked").length})`;
-        ga('send', {
-            hitType: 'event',
-            eventCategory: 'No countries',
-            eventAction: 'Check artist as done',
-            eventLabel: 'test'
+    function readTags() {
+        try {
+            const data = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+        } catch (e) { return {}; }
+    }
+    function countryById(id) {
+        return (api.countryData || []).find(c => c.id && String(c.id) === String(id));
+    }
+    noCountries.getLocalCountry = function (artist) {
+        const tags = readTags();
+        const key = artistKey(artist);
+        if (!Object.prototype.hasOwnProperty.call(tags, key)) return null;
+        const country = countryById(tags[key].id);
+        if (!country) return null;
+        return { artist, id: country.id, country: country.mainName, tag: country.mainName.toLowerCase(), localCountry: true };
+    };
+    function writeTag(artist, country) {
+        const tags = Object.assign(Object.create(null), readTags());
+        if (country) tags[artistKey(artist)] = { artist, id: country.id };
+        else delete tags[artistKey(artist)];
+        localStorage.setItem(storageKey, JSON.stringify(tags));
+    }
+    function checkedState() {
+        try { return JSON.parse(localStorage.getItem("noCountryArtistsProgress") || "{}"); }
+        catch (e) { return {}; }
+    }
+    function element(tag, text, parent) {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (parent) parent.appendChild(node);
+        return node;
+    }
+    function button(text, parent, action, label) {
+        const node = element("button", text, parent);
+        node.type = "button";
+        node.disabled = !script.canEditLocalCountries();
+        if (label) node.setAttribute("aria-label", label);
+        node.addEventListener("click", action);
+        return node;
+    }
+    function updateCheckedLabel() {
+        const count = Array.from(unmappedList.querySelectorAll('input[type="checkbox"]')).filter(x => x.checked).length;
+        dialog.querySelector('label[for="hide-checked"]').textContent = "Hide checked artists (" + count + ")";
+    }
+    function save(artist, country) {
+        if (!script.canEditLocalCountries()) return;
+        try { writeTag(artist, country); }
+        catch (e) { status.textContent = "Could not save local tags. Check whether browser storage is enabled."; return; }
+        script.localCountriesChanged();
+        status.textContent = country ? artist + " assigned to " + country.mainName + "." : "Removed the local tag for " + artist + ".";
+        const next = unmappedList.querySelector('li:not([hidden]) button') || dialog.querySelector('summary');
+        if (next) next.focus();
+    }
+    function chooseCountry(artist, row, existingId) {
+        if (editor) editor.remove();
+        editor = element("div", undefined, row);
+        editor.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%;";
+        const select = element("select", undefined, editor);
+        select.setAttribute("aria-label", "Country for " + artist);
+        select.style.maxWidth = "100%";
+        const placeholder = element("option", "Choose a country…", select);
+        placeholder.value = "";
+        const countries = (api.countryData || []).filter(c => c.id && c.mainName).slice().sort((a,b) => a.mainName.localeCompare(b.mainName));
+        countries.forEach(c => { const opt = element("option", c.mainName, select); opt.value = c.id; });
+        select.value = existingId ? String(existingId) : "";
+        const saveButton = button("Save", editor, () => {
+            const country = countryById(select.value);
+            if (country) save(artist, country);
         });
+        saveButton.disabled = !select.value;
+        select.addEventListener("change", () => { saveButton.disabled = !select.value; });
+        button("Cancel", editor, () => { editor.remove(); editor = null; row.querySelector("button").focus(); });
+        select.focus();
     }
-
-    
-
-    function updateNoCountriesList() {
-        let artistsState = JSON.parse(localStorage.getItem('noCountryArtistsProgress')) || {};
-        const sortedData = sortArtists(listOfArtistsWithNoCountry, noCountryArtistSortMethod);
-        var noCountriesListEl = d3.select(".no-countries__content ul");
-        noCountriesListEl.html("");
-        sortedData.forEach(function (_art) {
-            let artistState = artistsState[_art.artist] || { artistName: _art.artist, checked: false };
-            let listItem = noCountriesListEl.append("li");
-            listItem.append("input")
-                .attr("type", "checkbox")
-                .property("checked", artistState.checked)
-                .attr("id", _art.artist)
-                .on("change", handleCheckboxChange);
-            listItem.append("label")
-                .attr("for", _art.artist)
-                .html('<a href="' + _art.url + '" target="blank" class="no-countries__link">' + _art.artist + '</a><span class="no-countries__secondary">' + _art.playcount + ' scrobbles</span>');
-            if (document.querySelector("#hide-checked")?.checked && artistState.checked) {
-                listItem.style("display", "none");
-            }
-        })
-        d3.select(".no-countries__info").html(listOfArtistsWithNoCountry.length + " artists without a country:");
+    function init() {
+        if (initialized) return;
+        initialized = true;
+        dialog = document.querySelector(".no-countries__content");
+        unmappedList = document.getElementById("unmapped-artists-list");
+        savedList = document.getElementById("saved-local-list");
+        status = document.getElementById("local-tags-status");
+        const fieldset = dialog.querySelector("fieldset");
+        hideChecked = element("input", undefined, fieldset);
+        hideChecked.type = "checkbox"; hideChecked.id = "hide-checked";
+        const label = element("label", "Hide checked artists", fieldset); label.htmlFor = hideChecked.id;
+        hideChecked.addEventListener("change", render);
+        dialog.querySelectorAll('input[name="sort"]').forEach(radio => radio.addEventListener("change", () => {
+            if (radio.checked) { noCountryArtistSortMethod = radio.value; render(); }
+        }));
+        const openButton = document.querySelector(".no-countries__title");
+        openButton.addEventListener("click", () => { render(); dialog.showModal(); document.getElementById("no-countries__heading").focus(); });
+        dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener("close", () => openButton.focus());
+        // Avoid the map's global keyboard shortcuts while editing a local tag.
+        dialog.addEventListener("keydown", e => e.stopPropagation());
     }
-
-    // Check if the checkbox and label already exist
-    if (!d3.select("#hide-checked").node() && !d3.select("label[for='hide-checked']").node()) {
-        // Add the checkbox next to the filter radios
-        d3.select("dialog fieldset").append("input")
-            .attr("type", "checkbox")
-            .attr("id", "hide-checked")
-            .on("change", updateNoCountriesList);
-        d3.select("dialog fieldset").append("label")
-            .attr("for", "hide-checked")
-            .text("Hide checked artists");
-    }
-
-    // Handle sorting with radios
-    let radios = document.getElementsByName('sort');
-    function sortFunction() {
-        let selectedValue;
-        for (let radio of radios) {
-            if (radio.checked) {
-                selectedValue = radio.value;
-                noCountryArtistSortMethod = selectedValue;
-                updateNoCountriesList();
-                break;
-            }
-        }
-        ga('send', {
-            hitType: 'event',
-            eventCategory: 'No countries',
-            eventAction: 'Sort artists',
-            eventLabel: 'test'
+    function render() {
+        init();
+        editor = null;
+        unmappedList.textContent = "";
+        savedList.textContent = "";
+        const state = checkedState();
+        const sorted = listOfArtistsWithNoCountry.slice().sort(noCountryArtistSortMethod === "name" ?
+            (a,b) => a.artist.localeCompare(b.artist) : (a,b) => b.playcount - a.playcount);
+        sorted.forEach((artist, i) => {
+            const row = element("li", undefined, unmappedList);
+            row.style.flexWrap = "wrap";
+            const checkbox = element("input", undefined, row);
+            checkbox.type = "checkbox"; checkbox.id = "unmapped-check-" + i;
+            checkbox.checked = !!(Object.prototype.hasOwnProperty.call(state, artist.artist) && state[artist.artist].checked);
+            checkbox.setAttribute("aria-label", "Mark " + artist.artist + " as checked");
+            const info = element("div", undefined, row); info.style.flex = "1 1 120px";
+            const link = element("a", artist.artist, info);
+            link.href = "https://www.last.fm/music/" + encodeURIComponent(artist.artist);
+            link.target = "_blank"; link.rel = "noopener noreferrer"; link.className = "no-countries__link";
+            const count = element("div", (artist.playcount || 0) + " scrobbles", info); count.className = "no-countries__secondary";
+            button("Assign country", row, () => chooseCountry(artist.artist, row), "Assign country to " + artist.artist);
+            row.hidden = hideChecked.checked && checkbox.checked;
+            if (row.hidden) row.style.display = "none";
+            checkbox.addEventListener("change", () => {
+                const current = Object.assign(Object.create(null), checkedState());
+                current[artist.artist] = { artistName: artist.artist, checked: checkbox.checked };
+                localStorage.setItem("noCountryArtistsProgress", JSON.stringify(current));
+                if (hideChecked.checked && checkbox.checked) {
+                    row.hidden = true; row.style.display = "none";
+                    const next = row.nextElementSibling;
+                    if (next && !next.hidden) next.querySelector("input").focus(); else hideChecked.focus();
+                }
+                updateCheckedLabel();
+            });
         });
-    }
-
-    for (let radio of radios) {
-        radio.addEventListener('change', sortFunction);
-    }
-
-    updateNoCountriesList("scrobbles");
-
-    document.querySelector(".no-countries__title").addEventListener("click", function () {
-        const dialog = document.querySelector(".no-countries__content");
-        dialog.showModal();
-
-        document.querySelector("#no-countries__heading").focus();
-
-        // Update the label to include the number of checked artists
-        let filterCheckedLabel = document.querySelector("label[for='hide-checked']");
-        filterCheckedLabel.innerHTML = `Hide checked artists (${document.querySelectorAll("dialog[open] ul li input[type='checkbox']:checked").length})`;
-
-        document.addEventListener("keydown", function (e) {
-            if (e.keyCode == 27) {
-                const dialog = document.querySelector(".no-countries__content");
-                dialog.close();
-                document.querySelector(".no-countries__title").focus();
-            }
+        const tags = Object.values(readTags()).filter(t => t && typeof t.artist === "string").sort((a,b) => a.artist.localeCompare(b.artist));
+        tags.forEach(tag => {
+            const row = element("li", undefined, savedList); row.style.flexWrap = "wrap";
+            const country = countryById(tag.id);
+            const text = element("div", tag.artist + " — " + (country ? country.mainName : "Unknown country ID"), row); text.style.flex = "1 1 120px";
+            button("Edit", row, () => chooseCountry(tag.artist, row, tag.id), "Edit local tag for " + tag.artist);
+            button("Remove", row, () => save(tag.artist, null), "Remove local tag for " + tag.artist);
         });
-        ga('send', {
-            hitType: 'event',
-            eventCategory: 'No countries',
-            eventAction: 'Open dialog',
-            eventLabel: 'test'
-        });
-    });
-
-    document.querySelector(".no-countries__content .close").addEventListener("click", function () {
-        const dialog = document.querySelector(".no-countries__content");
-        dialog.close();
-        document.querySelector(".no-countries__title").focus();
-    });
-    const dialog = document.querySelector(".no-countries__content");
-    dialog.addEventListener("click", function (event) {
-        if (event.target === dialog) {
-            dialog.close();
-            }
-    });
-
-    if (listOfArtistsWithNoCountry.length) {
-        setTimeout(function () {
-            document.querySelector(".no-countries").classList.remove("hidden");
-        }, 850);
+        document.getElementById("saved-local-count").textContent = tags.length;
+        dialog.querySelector(".no-countries__info").textContent = sorted.length + " artists without a country:";
+        updateCheckedLabel();
+        document.querySelector(".no-countries").classList.toggle("hidden", !sorted.length && !tags.length && !script.canEditLocalCountries());
     }
-}
-
-noCountries.addArtistsWithNoCountry = addArtistsWithNoCountry;
+    noCountries.refresh = render;
+    noCountries.setArtistsWithNoCountry = function(data) {
+        listOfArtistsWithNoCountry = Array.from(new Map(data.map(a => [a.artist, a])).values());
+        localforage.setItem("no_countries", listOfArtistsWithNoCountry).catch(console.error);
+        // Avoid rebuilding a long list after every page unless the dialog is open.
+        init();
+        if (dialog.open || script.canEditLocalCountries()) render();
+        else if (listOfArtistsWithNoCountry.length) document.querySelector(".no-countries").classList.remove("hidden");
+    };
+    noCountries.addArtistsWithNoCountry = data => noCountries.setArtistsWithNoCountry(listOfArtistsWithNoCountry.concat(data));
+})();
