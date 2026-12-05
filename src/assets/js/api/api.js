@@ -36,7 +36,8 @@ var superCount = 0;
 		}
 	})();
 	
-	Promise.all([api.getCountriesData(), getHardcodedCountries()]).then(([countryData, hardcodedCountries]) => {
+	api.ready = Promise.all([api.getCountriesData(), getHardcodedCountries()]).then(([countryData, hardcodedCountries]) => {
+		api.countryData = countryData;
 		countryData = countryData.map(d => {
 			let splits = [];
 
@@ -107,7 +108,7 @@ var superCount = 0;
 			// Get artists country code here, from last.fm or whatever
 			api.lastfm.send("artist.gettoptags", [["artist", artist]], function(err, responseData2) {
 				// Return if something failed
-				if (err || !responseData2.toptags || !responseData2.toptags.tag || !
+				if (err || !responseData2 || !responseData2.toptags || !responseData2.toptags.tag || !
 					responseData2.toptags.tag.length) {
 					callback({
 						"artist": artist
@@ -199,38 +200,25 @@ var superCount = 0;
 				}
 			}
 
-			// Get countries for all artists
-			artists.forEach(function(el, i) {
-				// first check stored artists to see if we've already checked this artist
-				if (STORED_ARTISTS[el] && STORED_ARTISTS[el].country) {
-					var returnObject = STORED_ARTISTS[el].country;
-					returnObject.artist = el;
-					returnList.push(returnObject);
+			// Keep manual tags separate from the disposable automatic country cache.
+			if (!artists.length) { callback([]); return; }
+			artists.forEach(function(el) {
+				const cached = STORED_ARTISTS[el] && STORED_ARTISTS[el].country;
+				function finish(automatic) {
+					const result = automatic.id ? automatic : (noCountries.getLocalCountry(el) || { artist: el });
+					returnList.push(Object.assign({}, result, { artist: el }));
 					checkCount();
+				}
+				if (cached && !cached.localCountry) {
+					finish(cached);
 				} else {
-					var start = new Date().getTime();
-
 					api.getCountry(el, function(data) {
 						STORED_ARTISTS[el] = STORED_ARTISTS[el] || {};
-						// console.error(data)
-
-						// if (data.name) {
-						STORED_ARTISTS[el].country = {
-							"id": data.id,
-							"name": data.name,
-						};
-						returnList.push(data);
-						// }
-						// console.log("apicall " + (new Date().getTime() - start) + " ms");
-
-						// Update loading div, whoah ugly code yeah whaddayagonnado
-
-
-						checkCount();
-					})
+						STORED_ARTISTS[el].country = { id: data.id, name: data.name, country: data.country, tag: data.tag };
+						finish(data);
+					});
 				}
-
-			})
+			});
 		}
 	})
 
