@@ -52,30 +52,15 @@
 		]
 		</script>
 
-		<!-- google analytics -->
-		<script>
-		  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-		  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-		  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-		  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-		  ga('create', 'UA-49535535-1', 'auto');
-		  ga('send', 'pageview');
-		</script>
+		<!-- Analytics disabled for personal use -->
+		<script>window.ga = function () {};</script>
 
 		<!--<link rel="stylesheet" type="text/css" href="new/loader.css">-->
 
 		<link href="https://fonts.googleapis.com/css?family=Cookie" rel="stylesheet">
 	</head>
 	<body>
-		<!-- Google Tag Manager -->
-		<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-T6ZGWR"
-		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-		'//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-		})(window,document,'script','dataLayer','GTM-T6ZGWR');</script>
-		<!-- End Google Tag Manager -->
+		
 		<main>
 		<div id="welcome-container">
 			<div class="welcome-message">
@@ -293,15 +278,15 @@
 			</div>
 
 			<div class="no-countries hidden">
-				<button type="button" class="no-countries__title">Show artists without a country</button>
+				<button type="button" class="no-countries__title">Artists without a country / local tags</button>
 			</div>
 			<dialog aria-labelledby="no-countries__heading" class="no-countries__content">
 				<h1 id="no-countries__heading" tabindex="-1">Artists without a country</h1>
 				<button type="button" class="fa fa-close close" aria-label="Close artists without a country"></button>
 				<p>
-					For some reason we couldn't determine the country for these artists. Help out by giving them a country tag on last.fm!
+					Assign a country locally when Last.fm has no matching geographic tag. Your assignments stay in this browser, survive map refreshes, and do not change tags on Last.fm.
 				</p>
-				<p>Protip: Use the checkboxes to track your progress!</p>
+				<p>Use the checkboxes to track your progress, or assign a country below. You can edit or remove saved local tags in the section at the bottom.</p>
 				<fieldset>
 					<legend>Sort by</legend>
 					<input type="radio" name="sort" id="sort-name" value="name">
@@ -310,8 +295,13 @@
 					<label for="sort-scrobbles">Scrobbles</label>
 				</fieldset>
 				<h2 class="no-countries__info"></h2>
-				<ul>
-				</ul>
+				<p id="local-tags-status" role="status" aria-live="polite"></p>
+				<ul id="unmapped-artists-list"></ul>
+				<details id="saved-local-tags">
+					<summary>Saved local tags (<span id="saved-local-count">0</span>)</summary>
+					<p>Assignments apply across Last.fm profiles in this browser. A valid automatic country takes priority.</p>
+					<ul id="saved-local-list"></ul>
+				</details>
 			</dialog>
 
 			<dialog aria-labelledby="country-list__heading" class="country-list__content" id="country-list-dialog">
@@ -407,8 +397,6 @@
 				}
 			</script>
 			
-			<script src="assets/js/map.js"></script>
-			<script src="assets/js/country-list.js"></script>
 			<script src="assets/js/all.min.js"></script>
 			<!-- Canvg for screenshots -->
 			<!-- Required to convert named colors to RGB -->
