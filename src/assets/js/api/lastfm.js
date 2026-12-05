@@ -12,8 +12,8 @@ api.lastfm.url = "https://ws.audioscrobbler.com/2.0/";
     let active = 0;
     let nextStart = 0;
     let timer = null;
-    const spacing = 350; // Conservative request spacing for a single key.
-    const maxActive = 4;
+    const spacing = 30; // Conservative request spacing for a single key.
+    const maxActive = 24;
 
     function getKey() {
         if (prompted) return key;
