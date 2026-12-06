@@ -247,7 +247,7 @@
 					<button aria-labelledby="country-list-button-label" type="button" id="country-list-button" class="change-button on-map-view no-select">
 						<i class="fa-solid fa-list" style="font-size: 32px; color: white"></i>
 					</button>
-					<label id="country-list-button-label" for="country-list-button" class="button-group__label">List countries</label>
+					<label id="country-list-button-label" for="country-list-button" class="button-group__label">List countries and territories</label>
 				</div>
 				<div id="countryCount" class="progress on-map-view full-opacity no-select">
 					<div id="progress-bar">
@@ -284,7 +284,7 @@
 				<h1 id="no-countries__heading" tabindex="-1">Artists without a country</h1>
 				<button type="button" class="fa fa-close close" aria-label="Close artists without a country"></button>
 				<p>
-					Assign a country locally when Last.fm has no matching geographic tag. Your assignments stay in this browser, survive map refreshes, and do not change tags on Last.fm.
+					Assign a country or territory locally, or correct an existing Last.fm assignment. Your assignments stay in this browser, survive map refreshes, and do not change tags on Last.fm.
 				</p>
 				<p>Use the checkboxes to track your progress, or assign a country below. You can edit or remove saved local tags in the section at the bottom.</p>
 				<fieldset>
@@ -294,18 +294,25 @@
 					<input type="radio" name="sort" id="sort-scrobbles" value="scrobbles" checked>
 					<label for="sort-scrobbles">Scrobbles</label>
 				</fieldset>
-				<h2 class="no-countries__info"></h2>
+				<details id="mapped-artist-editor">
+                    <summary>Reassign an already mapped artist</summary>
+                    <label for="mapped-artist-search">Artist name</label>
+                    <input id="mapped-artist-search" type="search" placeholder="Search mapped artists" autocomplete="off">
+                    <p>Up to 30 matching artists are shown.</p>
+                    <ul id="mapped-artist-results"></ul>
+                </details>
+                <h2 class="no-countries__info"></h2>
 				<p id="local-tags-status" role="status" aria-live="polite"></p>
 				<ul id="unmapped-artists-list"></ul>
 				<details id="saved-local-tags">
 					<summary>Saved local tags (<span id="saved-local-count">0</span>)</summary>
-					<p>Assignments apply across Last.fm profiles in this browser. A valid automatic country takes priority.</p>
+					<p>Assignments apply across Last.fm profiles in this browser. Saved local tags override automatic assignments. Remove a saved tag to restore the automatic assignment.</p>
 					<ul id="saved-local-list"></ul>
 				</details>
 			</dialog>
 
 			<dialog aria-labelledby="country-list__heading" class="country-list__content" id="country-list-dialog">
-				<h1 id="country-list__heading" tabindex="-1">List of countries</h1>
+				<h1 id="country-list__heading" tabindex="-1">List of countries and territories</h1>
 				<button type="button" class="fa fa-close close" aria-label="Close"></button>
 				<div class="country-list__info"></div>
 				<div class="country-list__continents"></div>

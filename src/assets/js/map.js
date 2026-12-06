@@ -54,22 +54,9 @@ const COUNTRY_BBOX_OVERRIDES = {
     [-9.5, 36.8, -6.2, 42.2],     // Continental Portugal (mainland)
     [-31.3, 32.6, -16.2, 39.7]     // Atlantic islands (Azores and Madeira)
   ],
-  // France - mainland and overseas territories
-  '250': [
-    [-5.1, 41.3, 9.6, 51.1],     // Metropolitan France (mainland)
-    [-54.6, 2.1, -51.6, 5.8],     // French Guiana
-    [55.2, -21.4, 55.8, -20.8],   // Réunion
-    [-61.2, 14.4, -60.8, 14.9],   // Martinique
-    [-61.8, 15.8, -61.0, 16.5],   // Guadeloupe
-    [8.5, 41.3, 9.6, 43.0]        // Corsica
-  ],
-  // Netherlands - mainland and Caribbean territories
-  '528': [
-    [3.3, 50.7, 7.2, 53.6],      // Mainland Netherlands
-    [-69.2, 12.0, -68.2, 12.4],   // Aruba
-    [-69.0, 11.9, -68.2, 12.4],   // Curaçao
-    [-63.2, 17.9, -62.9, 18.1]    // Sint Maarten
-  ],
+  // France and Netherlands after separating overseas territories
+  '250': [[-5.1, 41.3, 9.6, 51.1]],
+  '528': [[3.3, 50.7, 7.2, 53.6]],
   // New Zealand - main islands
   '554': [
     [166.0, -47.5, 179.0, -34.0],  // Main islands (North and South)
@@ -170,7 +157,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
 
 
   function updateProgressBar() {
-    var progressPro = (countryScore / 210);
+    var progressPro = countryNames && countryNames.length ? countryScore / countryNames.length : 0;
     return progressPro;
   }
 ;
@@ -399,15 +386,14 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
   }
 
   //Load country aliases and names
-  api.getCountriesData().then(countries => (map.countryNames = countryNames = countries));
+  const countryNamesReady = api.getCountriesData().then(countries => (map.countryNames = countryNames = countries));
   
   //Load map
   d3.json("assets/data/world-50m.json", function(error, world) {
 
     var countries = topojson.feature(world, world.objects.countries).features;
 
-    topo = countries;
-    draw(topo, true);
+    countryNamesReady.then(() => { topo = countries; draw(topo, true); });
 
   });
 
@@ -430,12 +416,13 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
       .on("mouseout", function() {
         d3.select("#progress-text").transition().duration(prefersReducedMotion ? 0 : 150).style("opacity", 0);
       });
-    d3.select("#progress-text").html("Scrobbled from " + countryScore + "/210 countries").attr("aria-hidden", "true");
+    d3.select("#progress-text").html("Scrobbled from " + countryScore + "/" + countryNames.length + " countries and territories").attr("aria-hidden", "true");
 
     //Draw countries
     if (redrawMap) {
       country.enter().insert("path")
         .attr("class", "country")
+        .style("pointer-events", d => countryNames.some(c => c.id === d.id) ? null : "none")
         .attr("d", path)
         .attr("id", function(d, i) {
           return `c${d.id}`;
@@ -1125,16 +1112,6 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
           x = -(b[1][0] + b[0][0]) / 3;
           y = -(b[1][1] + b[0][1]) / 1.7;
           break;
-        case 250: //France
-          k = 7.012;
-          x = -(b[1][0] + b[0][0]) / 1.85;
-          y = -(b[1][1] + b[0][1]) / 3;
-          break;
-        case 528: //Netherlands
-          k = 12.0124;
-          x = -(b[1][0] + b[0][0]) / 1.56;
-          y = -(b[1][1] + b[0][1]) / 2.7;
-          break;
         case 643: //Russia
           k = 1.9;
           x = -(b[1][0] + b[0][0]) / 1.25;
@@ -1333,7 +1310,7 @@ function getCountryCenter(countryTopoData) {
     countryScore = 0;
 
     d3.keys(countryCount).forEach(function (id) {
-      if (id !== "undefined" && id !== "null" && countryCount[id].length) countryScore = countryScore + 1;
+      if (countryNames && countryNames.some(c => String(c.id) === id) && countryCount[id].length) countryScore = countryScore + 1;
     })
 
     if (topo) redraw();

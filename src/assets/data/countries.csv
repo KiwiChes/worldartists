@@ -1,210 +1,248 @@
-id,names,tags,continent
-4,Afghanistan,Afghan,Asia
-8,Albania,Albanian,Europe
-12,Algeria,Algerian,Africa
-20,Andorra,Andorran,Europe
-24,Angola,Angolan,Africa
-28,Antigua and Barbuda,Antiguan,North America
-31,Azerbaijan,Azerbaijani,Asia
-32,Argentina,Argentinian,South America
-36,Australia,Australian,Oceania
-40,Austria,Austrian,Europe
-44,Bahamas,Bahamian,North America
-48,Bahrain,Bahraini,Asia
-50,Bangladesh,Bangladeshi,Asia
-51,Armenia,Armenian,Asia
-52,Barbados,Barbadian,North America
-56,Belgium,Belgian,Europe
-64,Bhutan,Bhutanese,Asia
-68,Bolivia,Bolivian,South America
-70,Bosnia-Herzegovina,Bosnian,Europe
-72,Botswana,Botswanan,Africa
-76,Brazil|Brasil,Brazilian,South America
-84,Belize,Belizean,North America
-90,Solomon Islands,,Oceania
-100,Bulgaria,Bulgarian,Europe
-108,Burundi,Burundian,Africa
-112,Belarus,Belarusian,Europe
-116,Cambodia,Cambodian,Asia
-120,Cameroon,Cameroonian,Africa
-124,Canada,Canadian,North America
-132,Cape Verde,Cape Verdean,Africa
-144,Sri Lanka,Sri Lankan,Asia
-148,Chad,Chadian,Africa
-152,Chile,Chilean,South America
-156,China,Chinese,Asia
-158,Taiwan,Taiwanese,Asia
-170,Colombia,Colombian,South America
-174,Comoros,Comoran,Africa
-178,Congo-Brazzaville,Congolese,Africa
-180,DR Congo,Congolese,Africa
-184,Cook Islands,Cook Islander,Oceania
-188,Costa Rica,Costa Rican,North America
-192,Cuba,Cuban,North America
-196,Cyprus,Cypriot,Asia
-203,Czech Republic,Czech,Europe
-204,Benin,Beninese,Africa
-208,Denmark,Danish,Europe
-212,Dominica,Dominican,North America
-214,Dominican Republic,Dominican,North America
-218,Ecuador,Ecuadorean,South America
-222,El Salvador,Salvadorean,North America
-231,Ethiopia,Ethiopian,Africa
-232,Eritrea,Eritrean,Africa
-233,Estonia,Estonian,Europe
-410,South Korea,Korean,Asia
-242,Fiji,Fijian,Oceania
-246,Finland,Finnish,Europe
-250,France,French,Europe
-262,Djibouti,Djiboutian,Africa
-266,Gabon,Gabonese,Africa
-268,Georgia,Georgian,Asia
-270,Gambia,Gambian,Africa
-276,Germany,German,Europe
-288,Ghana,Ghanaian,Africa
-300,Greece,Greek,Europe
-308,Grenada,Grenadian,North America
-320,Guatemala,Guatemalan,North America
-324,Guinea,Guinean,Africa
-328,Guyana,Guyanese,South America
-332,Haiti,Haitian,North America
-340,Honduras,Honduran,North America
-348,Hungary,Hungarian,Europe
-352,Iceland,Icelandic,Europe
-356,India,Indian,Asia
-360,Indonesia,Indonesian,Asia
-364,Iran,Iranian,Asia
-368,Iraq,Iraqi,Asia
-372,Ireland,Irish,Europe
-380,Italy,Italian,Europe
-191,Croatia,Croatian,Europe
-388,Jamaica,Jamaican,North America
-392,Japan,Japanese,Asia
-398,Kazakhstan,Kazakh,Asia
-400,Jordan,Jordanian,Asia
-404,Kenya,Kenyan,Africa
-414,Kuwait,Kuwaiti,Asia
-418,Laos,Laotian,Asia
-422,Lebanon,Lebanese,Asia
-428,Latvia,Latvian,Europe
-430,Liberia,Liberian,Africa
-434,Libya,Libyan,Africa
-438,Liechtenstein,,Europe
-440,Lithuania,Lithuanian,Europe
-442,Luxembourg,,Europe
-807,Macedonia,Macedonian,Europe
-450,Madagascar,Madagascan,Africa
-454,Malawi,Malawian,Africa
-458,Malaysia,Malaysian,Asia
-462,Maldives,Maldivian,Asia
-466,Mali,Malian,Africa
-470,Malta,Maltese,Europe
-478,Mauritania,Mauritanian,Africa
-480,Mauritius,Mauritian,Africa
-484,Mexico,Mexican,North America
-492,Monaco,Monacan,Europe
-496,Mongolia,Mongolian,Asia
-499,Montenegro,Montenegrin,Europe
-504,Morocco,Moroccan,Africa
-508,Mozambique,Mozambican,Africa
-512,Oman,Omani,Asia
-516,Namibia,Namibian,Africa
-520,Nauru,Nauruan,Oceania
-524,Nepal,Nepalese,Asia
-528,Netherlands,Dutch,Europe
-548,Vanuatu,Vanuatuan,Oceania
-554,New Zealand,New Zealand,Oceania
-558,Nicaragua,Nicaraguan,North America
-562,Niger,Nigerien,Africa
-566,Nigeria,Nigerian,Africa
-408,North Korea,North Korean,Asia
-570,Niue,Niuean,Oceania
-578,Norway|Norge,Norwegian,Europe
-840,United States|US|USA,American,North America
-498,Moldova,Moldovan,Europe
-583,Federated States of Micronesia,Micronesian,Oceania
-584,Marshall Islands,Marshallese,Oceania
-296,Kiribati,Kiribatian,Oceania
-585,Palau,Palauan,Oceania
-586,Pakistan,Pakistani,Asia
-591,Panama,Panamanian,North America
-598,Papua New Guinea,Papa New Guinean,Oceania
-600,Paraguay,Paraguayan,South America
-604,Peru,Peruvian,South America
-616,Poland,Polish,Europe
-620,Portugal,Portuguese,Europe
-634,Qatar,Qatari,Asia
-642,Romania,Romanian,Europe
-643,Russia,Russian,Europe
-646,Rwanda,Rwandan,Africa
-659,Saint Kitts and Nevis,Kittitian,North America
-662,Saint Lucia,Saint Lucian,North America
-670,Saint Vincent and the Grenadines,Vincentian,North America
-682,Saudi Arabia,Saudi,Asia
-686,Senegal,Senegalese,Africa
-688,Serbia,Serbian,Europe
-690,Seychelles,Seychellois,Africa
-694,Sierra Leone,Sierra Leonean,Africa
-702,Singapore,Singaporean,Asia
-703,Slovakia,Slovak,Europe
-704,Vietnam,Vietnamese,Asia
-705,Slovenia,Slovenian,Europe
-706,Somalia,Somali,Africa
-710,South Africa,South African,Africa
-716,Zimbabwe,Zimbabwean,Africa
-724,Spain,Spanish,Europe
-882,Samoa,Samoan,Oceania
-729,Sudan,Sudanese,Africa
-740,Suriname,Surinamese,South America
-748,Eswatini,Swazi,Africa
-752,Sweden|Sverige,Swedish|Svensk,Europe
-756,Switzerland,Swiss,Europe
-760,Syria,Syrian,Asia
-762,Tajikistan,Tajik,Asia
-776,Tonga,Tongan,Oceania
-834,Tanzania,Tanzanian,Africa
-608,Philippines,Philippine,Asia
-764,Thailand,Thai,Asia
-768,Togo,Togolese,Africa
-780,Trinidad and Tobago,Trinidadian,North America
-784,United Arab Emirates,Emirati,Asia
-788,Tunisia,Tunisian,Africa
-792,Turkey,Turkish,Asia
-795,Turkmenistan,Turkmen,Asia
-798,Tuvalu,Tuvaluan,Oceania
-800,Uganda,Ugandan,Africa
-804,Ukraine,Ukrainian,Europe
-818,Egypt,Egyptian,Africa
-826,United Kingdom|UK|England|Wales|Scotland,British|English|Welsh|Scottish,Europe
-854,Burkina Faso,Burkinese|Burkinabe,Africa
-104,Myanmar|Burma,Burmese,Asia
-858,Uruguay,Uruguayan,South America
-860,Uzbekistan,Uzbek,Asia
-862,Venezuela,Venezuelan,South America
-887,Yemen,Yemeni,Asia
-894,Zambia,Zambian,Africa
-426,Lesotho,Lesothian,Africa
-140,Central African Republic,Central African,Africa
-728,South Sudan,South Sudanese,Africa
-384,Cote d'Ivoire|Cote Divoire,Ivorian|Ivory Coast,Africa
-678,Sao Tome and Principe,Sao Tomean,Africa
-226,Equatorial Guinea,Equatoguinean,Africa
-304,Greenland,Greenlandic,North America
-10,Antarctica,Antarctican,Antarctica
-732,Western Sahara,West Saharan,Africa
-624,Guinea-Bissau,Guinea-Bissauan,Africa
-376,Israel,Israeli,Asia
-417,Kyrgyzstan,Kyrgyz,Asia
-275,Palestine,Palestinian,Asia
-630,Puerto Rico,Puerto Rican,North America
-248,Aland,Alandish,Europe
-626,Timor-Leste,Timorese,Asia
-234,Faroe Islands,Faroese,Europe
-344,Hong Kong,Hongkongese,Asia
-96,Brunei,Bruneian,Asia
-904,Kosovo,Kosovan,Europe
-901,North Cyprus,Turkish Cypriot,Asia
-905,Somaliland,Somali,Africa
-540,New Caledonia,New Caledonian,Oceania
-260,French Southern Territories,
-674,San Marino,Sammarinese,Europe
+id,names,tags,continent,parent
+4,Afghanistan,Afghan,Asia,
+8,Albania,Albanian,Europe,
+12,Algeria,Algerian,Africa,
+20,Andorra,Andorran,Europe,
+24,Angola,Angolan,Africa,
+28,Antigua and Barbuda,Antiguan,North America,
+31,Azerbaijan,Azerbaijani,Asia,
+32,Argentina,Argentinian,South America,
+36,Australia,Australian,Oceania,
+40,Austria,Austrian,Europe,
+44,Bahamas,Bahamian,North America,
+48,Bahrain,Bahraini,Asia,
+50,Bangladesh,Bangladeshi,Asia,
+51,Armenia,Armenian,Asia,
+52,Barbados,Barbadian,North America,
+56,Belgium,Belgian,Europe,
+64,Bhutan,Bhutanese,Asia,
+68,Bolivia,Bolivian,South America,
+70,Bosnia-Herzegovina,Bosnian,Europe,
+72,Botswana,Botswanan,Africa,
+76,Brazil|Brasil,Brazilian,South America,
+84,Belize,Belizean,North America,
+90,Solomon Islands,,Oceania,
+100,Bulgaria,Bulgarian,Europe,
+108,Burundi,Burundian,Africa,
+112,Belarus,Belarusian,Europe,
+116,Cambodia,Cambodian,Asia,
+120,Cameroon,Cameroonian,Africa,
+124,Canada,Canadian,North America,
+132,Cape Verde,Cape Verdean,Africa,
+144,Sri Lanka,Sri Lankan,Asia,
+148,Chad,Chadian,Africa,
+152,Chile,Chilean,South America,
+156,China,Chinese,Asia,
+158,Taiwan,Taiwanese,Asia,
+170,Colombia,Colombian,South America,
+174,Comoros,Comoran,Africa,
+178,Congo-Brazzaville,Congolese,Africa,
+180,DR Congo,Congolese,Africa,
+184,Cook Islands,Cook Islander,Oceania,
+188,Costa Rica,Costa Rican,North America,
+192,Cuba,Cuban,North America,
+196,Cyprus,Cypriot,Asia,
+203,Czech Republic,Czech,Europe,
+204,Benin,Beninese,Africa,
+208,Denmark,Danish,Europe,
+212,Dominica,Dominican,North America,
+214,Dominican Republic,Dominican,North America,
+218,Ecuador,Ecuadorean,South America,
+222,El Salvador,Salvadorean,North America,
+231,Ethiopia,Ethiopian,Africa,
+232,Eritrea,Eritrean,Africa,
+233,Estonia,Estonian,Europe,
+410,South Korea,Korean,Asia,
+242,Fiji,Fijian,Oceania,
+246,Finland,Finnish,Europe,
+250,France,French,Europe,
+262,Djibouti,Djiboutian,Africa,
+266,Gabon,Gabonese,Africa,
+268,Georgia,Georgian,Asia,
+270,Gambia,Gambian,Africa,
+276,Germany,German,Europe,
+288,Ghana,Ghanaian,Africa,
+300,Greece,Greek,Europe,
+308,Grenada,Grenadian,North America,
+320,Guatemala,Guatemalan,North America,
+324,Guinea,Guinean,Africa,
+328,Guyana,Guyanese,South America,
+332,Haiti,Haitian,North America,
+340,Honduras,Honduran,North America,
+348,Hungary,Hungarian,Europe,
+352,Iceland,Icelandic,Europe,
+356,India,Indian,Asia,
+360,Indonesia,Indonesian,Asia,
+364,Iran,Iranian,Asia,
+368,Iraq,Iraqi,Asia,
+372,Ireland,Irish,Europe,
+380,Italy,Italian,Europe,
+191,Croatia,Croatian,Europe,
+388,Jamaica,Jamaican,North America,
+392,Japan,Japanese,Asia,
+398,Kazakhstan,Kazakh,Asia,
+400,Jordan,Jordanian,Asia,
+404,Kenya,Kenyan,Africa,
+414,Kuwait,Kuwaiti,Asia,
+418,Laos,Laotian,Asia,
+422,Lebanon,Lebanese,Asia,
+428,Latvia,Latvian,Europe,
+430,Liberia,Liberian,Africa,
+434,Libya,Libyan,Africa,
+438,Liechtenstein,,Europe,
+440,Lithuania,Lithuanian,Europe,
+442,Luxembourg,,Europe,
+807,Macedonia,Macedonian,Europe,
+450,Madagascar,Madagascan,Africa,
+454,Malawi,Malawian,Africa,
+458,Malaysia,Malaysian,Asia,
+462,Maldives,Maldivian,Asia,
+466,Mali,Malian,Africa,
+470,Malta,Maltese,Europe,
+478,Mauritania,Mauritanian,Africa,
+480,Mauritius,Mauritian,Africa,
+484,Mexico,Mexican,North America,
+492,Monaco,Monacan,Europe,
+496,Mongolia,Mongolian,Asia,
+499,Montenegro,Montenegrin,Europe,
+504,Morocco,Moroccan,Africa,
+508,Mozambique,Mozambican,Africa,
+512,Oman,Omani,Asia,
+516,Namibia,Namibian,Africa,
+520,Nauru,Nauruan,Oceania,
+524,Nepal,Nepalese,Asia,
+528,Netherlands,Dutch,Europe,
+548,Vanuatu,Vanuatuan,Oceania,
+554,New Zealand,New Zealand,Oceania,
+558,Nicaragua,Nicaraguan,North America,
+562,Niger,Nigerien,Africa,
+566,Nigeria,Nigerian,Africa,
+408,North Korea,North Korean,Asia,
+570,Niue,Niuean,Oceania,
+578,Norway|Norge,Norwegian,Europe,
+840,United States|US|USA,American,North America,
+498,Moldova,Moldovan,Europe,
+583,Federated States of Micronesia,Micronesian,Oceania,
+584,Marshall Islands,Marshallese,Oceania,
+296,Kiribati,Kiribatian,Oceania,
+585,Palau,Palauan,Oceania,
+586,Pakistan,Pakistani,Asia,
+591,Panama,Panamanian,North America,
+598,Papua New Guinea,Papa New Guinean,Oceania,
+600,Paraguay,Paraguayan,South America,
+604,Peru,Peruvian,South America,
+616,Poland,Polish,Europe,
+620,Portugal,Portuguese,Europe,
+634,Qatar,Qatari,Asia,
+642,Romania,Romanian,Europe,
+643,Russia,Russian,Europe,
+646,Rwanda,Rwandan,Africa,
+659,Saint Kitts and Nevis,Kittitian,North America,
+662,Saint Lucia,Saint Lucian,North America,
+670,Saint Vincent and the Grenadines,Vincentian,North America,
+682,Saudi Arabia,Saudi,Asia,
+686,Senegal,Senegalese,Africa,
+688,Serbia,Serbian,Europe,
+690,Seychelles,Seychellois,Africa,
+694,Sierra Leone,Sierra Leonean,Africa,
+702,Singapore,Singaporean,Asia,
+703,Slovakia,Slovak,Europe,
+704,Vietnam,Vietnamese,Asia,
+705,Slovenia,Slovenian,Europe,
+706,Somalia,Somali,Africa,
+710,South Africa,South African,Africa,
+716,Zimbabwe,Zimbabwean,Africa,
+724,Spain,Spanish,Europe,
+882,Samoa,Samoan,Oceania,
+729,Sudan,Sudanese,Africa,
+740,Suriname,Surinamese,South America,
+748,Eswatini,Swazi,Africa,
+752,Sweden|Sverige,Swedish|Svensk,Europe,
+756,Switzerland,Swiss,Europe,
+760,Syria,Syrian,Asia,
+762,Tajikistan,Tajik,Asia,
+776,Tonga,Tongan,Oceania,
+834,Tanzania,Tanzanian,Africa,
+608,Philippines,Philippine,Asia,
+764,Thailand,Thai,Asia,
+768,Togo,Togolese,Africa,
+780,Trinidad and Tobago,Trinidadian,North America,
+784,United Arab Emirates,Emirati,Asia,
+788,Tunisia,Tunisian,Africa,
+792,Turkey,Turkish,Asia,
+795,Turkmenistan,Turkmen,Asia,
+798,Tuvalu,Tuvaluan,Oceania,
+800,Uganda,Ugandan,Africa,
+804,Ukraine,Ukrainian,Europe,
+818,Egypt,Egyptian,Africa,
+826,United Kingdom|UK|England|Wales|Scotland,British|English|Welsh|Scottish,Europe,
+854,Burkina Faso,Burkinese|Burkinabe,Africa,
+104,Myanmar|Burma,Burmese,Asia,
+858,Uruguay,Uruguayan,South America,
+860,Uzbekistan,Uzbek,Asia,
+862,Venezuela,Venezuelan,South America,
+887,Yemen,Yemeni,Asia,
+894,Zambia,Zambian,Africa,
+426,Lesotho,Lesothian,Africa,
+140,Central African Republic,Central African,Africa,
+728,South Sudan,South Sudanese,Africa,
+384,Cote d'Ivoire|Cote Divoire,Ivorian|Ivory Coast,Africa,
+678,Sao Tome and Principe,Sao Tomean,Africa,
+226,Equatorial Guinea,Equatoguinean,Africa,
+304,Greenland,Greenlandic,North America,
+10,Antarctica,Antarctican,Antarctica,
+732,Western Sahara,West Saharan,Africa,
+624,Guinea-Bissau,Guinea-Bissauan,Africa,
+376,Israel,Israeli,Asia,
+417,Kyrgyzstan,Kyrgyz,Asia,
+275,Palestine,Palestinian,Asia,
+630,Puerto Rico,Puerto Rican,North America,
+248,Aland,Alandish,Europe,
+626,Timor-Leste,Timorese,Asia,
+234,Faroe Islands,Faroese,Europe,
+344,Hong Kong,Hongkongese,Asia,
+96,Brunei,Bruneian,Asia,
+904,Kosovo,Kosovan,Europe,
+901,North Cyprus,Turkish Cypriot,Asia,
+905,Somaliland,Somali,Africa,
+540,New Caledonia,New Caledonian,Oceania,
+260,French Southern Territories,,,
+674,San Marino,Sammarinese,Europe,
+16,American Samoa|Amerika Samoa,American Samoan,Oceania,840
+660,Anguilla,Anguillan,North America,826
+533,Aruba,Aruban,North America,528
+60,Bermuda,Bermudian,North America,826
+92,British Virgin Islands|BVI,British Virgin Islander,North America,826
+136,Cayman Islands,Caymanian,North America,826
+531,Curaçao|Curacao|Kòrsou|Korsou,Curaçaoan|Curacaoan,North America,528
+238,Falkland Islands|Islas Malvinas|Malvinas,Falkland Islander,South America,826
+258,French Polynesia|Polynésie française|Polynesie francaise|Tahiti|Fenua Mā'ohi,French Polynesian|Tahitian,Oceania,250
+316,Guam|Guåhan|Guahan,Guamanian,Oceania,840
+831,Guernsey,Guernseyman|Guernseywoman,Europe,826
+833,Isle of Man|Mannin,Manx,Europe,826
+832,Jersey|Jèrri,Jerseyman|Jerseywoman,Europe,826
+446,Macao|Macau|澳門|澳门,Macanese,Asia,156
+500,Montserrat,Montserratian,North America,826
+580,Northern Mariana Islands|Commonwealth of the Northern Mariana Islands|CNMI,Northern Mariana Islander,Oceania,840
+654,Saint Helena|St Helena|St. Helena|Saint Helena Ascension and Tristan da Cunha,Saint Helenian,Africa,826
+652,Saint Barthélemy|Saint Barthelemy|St Barts|St. Barts|Saint Barth,Saint Barthélemois,North America,250
+663,Saint Martin|Saint-Martin|French Saint Martin,Saint Martinois,North America,250
+666,Saint Pierre and Miquelon|Saint-Pierre-et-Miquelon|St Pierre and Miquelon,Saint-Pierrais|Miquelonnais,North America,250
+534,Sint Maarten|Dutch Sint Maarten,Sint Maartener,North America,528
+796,Turks and Caicos Islands|Turks and Caicos,Turks and Caicos Islander,North America,826
+850,US Virgin Islands|U.S. Virgin Islands|United States Virgin Islands|USVI,US Virgin Islander,North America,840
+876,Wallis and Futuna|Wallis-et-Futuna,Wallisian|Futunan,Oceania,250
+254,French Guiana|Guyane française|Guyane francaise|Guyane,French Guianese,South America,250
+312,Guadeloupe|Gwadloup,Guadeloupean|Guadeloupéen|Guadeloupeen,North America,250
+474,Martinique|Matinik,Martinican|Martiniquais,North America,250
+175,Mayotte|Maore,Mahoran|Mahorais,Africa,250
+638,Réunion|Reunion|La Réunion|La Reunion,Réunionnais|Reunionnais|Reunionese,Africa,250
+535,Caribbean Netherlands|Bonaire|Saba|Sint Eustatius|Statia|BES Islands,Bonairean|Sabaan|Statian,North America,528
+162,Christmas Island,Christmas Islander,Asia,36
+166,Cocos (Keeling) Islands|Cocos Islands|Keeling Islands,Cocos Islander|Cocos Malay,Asia,36
+574,Norfolk Island,Norfolk Islander|Norfuk,Oceania,36
+772,Tokelau,Tokelauan,Oceania,554
+612,Pitcairn Islands|Pitcairn,Pitcairn Islander|Pitkern,Oceania,826
+744,Svalbard and Jan Mayen|Svalbard|Spitsbergen|Jan Mayen,Svalbardian,Europe,578
+336,Vatican City|Vatican|Holy See,Vatican,Europe,0
+86,Chagos Archipelago|Chagos|Chagossian|Chagos Islands|British Indian Ocean Territory|Archipel des Chagos,Chagossian|BIOT|Diego Garcia|Ilois|Îlois,Africa,826

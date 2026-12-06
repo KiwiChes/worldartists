@@ -28,6 +28,7 @@ var superCount = 0;
 						d.tag = d.tags[0];
 						d.name = d.mainName;
 						d.continent = d.continent || '';
+						d.parent = +d.parent || null;
 					});
 
 					res(data);
@@ -38,6 +39,10 @@ var superCount = 0;
 	
 	api.ready = Promise.all([api.getCountriesData(), getHardcodedCountries()]).then(([countryData, hardcodedCountries]) => {
 		api.countryData = countryData;
+		const territoryTags = new Map();
+		countryData.filter(c => c.parent).forEach(c => {
+			c.names.concat(c.tags).forEach(t => territoryTags.set(t.toLowerCase(), c));
+		});
 		countryData = countryData.map(d => {
 			let splits = [];
 
@@ -166,6 +171,11 @@ var superCount = 0;
 					console.info("Potentially incorrect country for '" + artist + "': " + bestTag.country + ", using the tag '" + bestTag.tag + "'");
 				}
 
+				// Specific overseas territory tags take priority over their own parent country.
+				const specific = responseData2.toptags.tag.map(t => ({ t, c: territoryTags.get(t.name.toLowerCase()) }))
+					.filter(x => x.c && (!bestTag.id || x.c.parent === bestTag.id || x.c.id === bestTag.id))
+					.sort((a, b) => (+b.t.count || 0) - (+a.t.count || 0))[0];
+				if (specific) bestTag = { tag: specific.t.name.toLowerCase(), id: specific.c.id, country: specific.c.mainName, count: specific.t.count };
 				callback(Object.assign({ "artist": artist, }, bestTag));
 			});
 		}
@@ -205,7 +215,7 @@ var superCount = 0;
 			artists.forEach(function(el) {
 				const cached = STORED_ARTISTS[el] && STORED_ARTISTS[el].country;
 				function finish(automatic) {
-					const result = automatic.id ? automatic : (noCountries.getLocalCountry(el) || { artist: el });
+					const result = noCountries.getLocalCountry(el) || (automatic.id ? automatic : { artist: el });
 					returnList.push(Object.assign({}, result, { artist: el }));
 					checkCount();
 				}

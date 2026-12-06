@@ -49,21 +49,19 @@ function clearMapLocalCache() {
 
 var countryCountObj = {};
 
-// Reconcile all previously unmapped or manually assigned artists against saved local tags.
-// Automatic country matches always win. Keep the undefined bucket for search/export compatibility.
+// Reconcile manual overrides against the original automatic result, keeping a single artist per region.
 script.reconcileLocalCountries = function() {
     const user = SESSION.name;
     const next = {};
     Object.keys(countryCountObj).forEach(function(id) {
         const profiles = countryCountObj[id];
         (profiles[user] || []).forEach(function(artist) {
-            let row = artist;
-            if (!artist.id || artist.localCountry) {
-                const local = noCountries.getLocalCountry(artist.artist);
-                row = Object.assign({}, artist);
-                delete row.id; delete row.country; delete row.tag; delete row.name; delete row.localCountry;
-                if (local) Object.assign(row, local);
-            }
+            const local = noCountries.getLocalCountry(artist.artist);
+            const automatic = (STORED_ARTISTS[artist.artist] || {}).country || (!artist.localCountry ? artist : {});
+            const row = Object.assign({}, artist);
+            delete row.id; delete row.country; delete row.tag; delete row.name; delete row.localCountry;
+            if (local) Object.assign(row, local);
+            else if (automatic.id) Object.assign(row, { id: automatic.id, country: automatic.country, tag: automatic.tag, name: automatic.name });
             const key = String(row.id);
             if (!next[key]) next[key] = [];
             next[key].push(row);
@@ -81,6 +79,14 @@ script.reconcileLocalCountries = function() {
 };
 
 script.canEditLocalCountries = function() { return loadingReady; };
+script.findMappedArtists = function(query) {
+    if (!loadingReady || !query.trim()) return [];
+    const q = query.trim().toLowerCase();
+    return Object.keys(countryCountObj).filter(id => id !== "undefined" && id !== "null")
+        .flatMap(id => countryCountObj[id][SESSION.name] || [])
+        .filter(a => a.artist.toLowerCase().includes(q))
+        .sort((a,b) => a.artist.localeCompare(b.artist)).slice(0, 30);
+};
 script.localCountriesChanged = function() {
     const next = script.reconcileLocalCountries();
     try { window.localStorage.countryCountObj = JSON.stringify(countryCountObj); }
@@ -104,7 +110,7 @@ script.localCountriesChanged = function() {
 
         api.lastfm.send("library.getartists", [
                 ["user", user],
-                ["limit", 50],
+                ["limit", 500],
                 ["page", currPage]
             ],
             function (error, responseData) {

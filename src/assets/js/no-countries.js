@@ -7,6 +7,7 @@ var listOfArtistsWithNoCountry = [];
     let initialized = false;
     let dialog, unmappedList, savedList, status, hideChecked;
     let editor = null;
+    let mappedSearch, mappedResults;
     const artistKey = name => name.toLowerCase();
 
     function readTags() {
@@ -84,6 +85,22 @@ var listOfArtistsWithNoCountry = [];
         button("Cancel", editor, () => { editor.remove(); editor = null; row.querySelector("button").focus(); });
         select.focus();
     }
+    function renderMappedSearch() {
+        mappedResults.textContent = "";
+        const query = mappedSearch.value.trim();
+        if (!query) return;
+        if (!script.canEditLocalCountries()) {
+            element("li", "Wait until the library finishes loading.", mappedResults); return;
+        }
+        const results = script.findMappedArtists(query);
+        if (!results.length) element("li", "No mapped artists match this search.", mappedResults);
+        results.forEach(artist => {
+            const row = element("li", undefined, mappedResults); row.style.flexWrap = "wrap";
+            const c = countryById(artist.id);
+            const text = element("div", artist.artist + " — " + (c ? c.mainName : artist.country), row); text.style.flex = "1 1 120px";
+            button("Reassign", row, () => chooseCountry(artist.artist, row, artist.id), "Reassign " + artist.artist);
+        });
+    }
     function init() {
         if (initialized) return;
         initialized = true;
@@ -91,6 +108,9 @@ var listOfArtistsWithNoCountry = [];
         unmappedList = document.getElementById("unmapped-artists-list");
         savedList = document.getElementById("saved-local-list");
         status = document.getElementById("local-tags-status");
+        mappedSearch = document.getElementById("mapped-artist-search");
+        mappedResults = document.getElementById("mapped-artist-results");
+        mappedSearch.addEventListener("input", renderMappedSearch);
         const fieldset = dialog.querySelector("fieldset");
         hideChecked = element("input", undefined, fieldset);
         hideChecked.type = "checkbox"; hideChecked.id = "hide-checked";
@@ -152,6 +172,7 @@ var listOfArtistsWithNoCountry = [];
         });
         document.getElementById("saved-local-count").textContent = tags.length;
         dialog.querySelector(".no-countries__info").textContent = sorted.length + " artists without a country:";
+        renderMappedSearch();
         updateCheckedLabel();
         document.querySelector(".no-countries").classList.toggle("hidden", !sorted.length && !tags.length && !script.canEditLocalCountries());
     }

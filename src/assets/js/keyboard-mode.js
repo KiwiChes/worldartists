@@ -19,13 +19,7 @@ let isKeyboardModeEnabled = false;
 let currentFocus = null;
 
 // Add a list of country IDs to exclude from keyboard mode
-const EXCLUDED_COUNTRY_IDS = [
-  831, // Jersey
-  832, // Guernsey
-  833, // Isle of Man
-  136, // Cayman Islands
-  796, // Turks and Caicos Islands
-];
+const EXCLUDED_COUNTRY_IDS = []; // Previously excluded territories are now recognized.
 
 // Add a map to store country-to-number assignments
 let countryNumberMap = {};
