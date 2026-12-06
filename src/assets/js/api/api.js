@@ -6,6 +6,19 @@ var api = api || {};
 var superCount = 0;
 
 (function (window, document) {
+	// Normalize geographic lookup keys without changing display names or artist IDs.
+	function normalizeTag(value) {
+	    return String(value ?? "")
+	        .normalize("NFD")
+	        .toLowerCase()
+	        .replace(/([a-z])\p{M}+/gu, "$1")
+	        .normalize("NFC")
+	        .replace(/[‘’ʼʻ]/g, "'")
+	        .replace(/[‐‑‒–—−]/g, "-")
+	        .replace(/\s+/g, " ")
+	        .trim();
+	}
+	
 	let getHardcodedCountries = () => new Promise((res, rej) =>
 		d3.json("assets/data/artist-countries.json", (err, data) =>
 			err ? rej(err) : res(data)
@@ -41,7 +54,7 @@ var superCount = 0;
 		api.countryData = countryData;
 		const territoryTags = new Map();
 		countryData.filter(c => c.parent).forEach(c => {
-			c.names.concat(c.tags).forEach(t => territoryTags.set(t.toLowerCase(), c));
+			c.names.concat(c.tags).forEach(t => territoryTags.set(normalizeTag(t), c));
 		});
 		countryData = countryData.map(d => {
 			let splits = [];
@@ -64,7 +77,7 @@ var superCount = 0;
 		let alias = d3.nest()
 			.key(function(d) {
 				if (d && d.tag) {
-					return d.tag.toLowerCase();
+					return normalizeTag(d.tag);
 				} else {
 					return "";
 				}
@@ -73,7 +86,7 @@ var superCount = 0;
 
 		let cname = d3.nest()
 			.key(function(d) {
-				return d.name.toLowerCase();
+				return normalizeTag(d.name);
 			})
 			.map(countryData);
 
@@ -97,7 +110,7 @@ var superCount = 0;
 		 */
 		api.getCountry = function(artist, callback) {
 			if (hardcodedCountries[artist]) {
-				let hardcodedTagName = hardcodedCountries[artist].toLowerCase();
+				let hardcodedTagName = normalizeTag(hardcodedCountries[artist]);
 				
 				console.log(`Using hardcoded country tag "${hardcodedTagName}" for artist "${artist}"`)
 				
@@ -131,7 +144,7 @@ var superCount = 0;
 				let countryTag = demonymTag;
 
 				responseData2.toptags.tag.some(function (t, i) {
-					var tname = t.name.toLowerCase();
+					var tname = normalizeTag(t.name);
 
 					// no need to search anymore since we only care
 					// about the créme de la creme i.e. the tag with the
@@ -159,7 +172,7 @@ var superCount = 0;
 						: {});
 
 				if (countryTag.tag === "georgia" && responseData2.toptags.tag.some(function (t) {
-						return ["american", "us", "usa"].includes(t.name.toLowerCase())
+						return ["american", "us", "usa"].includes(normalizeTag(t.name))
 					})) {
 					// it's not the country...
 					bestTag = demonymTag;
@@ -172,10 +185,10 @@ var superCount = 0;
 				}
 
 				// Specific overseas territory tags take priority over their own parent country.
-				const specific = responseData2.toptags.tag.map(t => ({ t, c: territoryTags.get(t.name.toLowerCase()) }))
+				const specific = responseData2.toptags.tag.map(t => ({ t, c: territoryTags.get(normalizeTag(t.name)) }))
 					.filter(x => x.c && (!bestTag.id || x.c.parent === bestTag.id || x.c.id === bestTag.id))
 					.sort((a, b) => (+b.t.count || 0) - (+a.t.count || 0))[0];
-				if (specific) bestTag = { tag: specific.t.name.toLowerCase(), id: specific.c.id, country: specific.c.mainName, count: specific.t.count };
+				if (specific) bestTag = { tag: normalizeTag(specific.t.name), id: specific.c.id, country: specific.c.mainName, count: specific.t.count };
 				callback(Object.assign({ "artist": artist, }, bestTag));
 			});
 		}
