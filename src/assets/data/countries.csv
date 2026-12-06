@@ -4,7 +4,7 @@ id,names,tags,continent,parent
 12,Algeria,Algerian,Africa,
 20,Andorra,Andorran,Europe,
 24,Angola,Angolan,Africa,
-28,Antigua and Barbuda,Antiguan,North America,
+28,Antigua and Barbuda,Antiguan|Barbudan,North America,
 31,Azerbaijan,Azerbaijani,Asia,
 32,Argentina,Argentinian|Argentine,South America,
 36,Australia,Australian,Oceania,
@@ -47,7 +47,7 @@ id,names,tags,continent,parent
 208,Denmark,Danish,Europe,
 212,Dominica,Dominican,North America,
 214,Dominican Republic,Dominican,North America,
-218,Ecuador,Ecuadorian,South America,
+218,Ecuador,Ecuadorian|Ecuadorean,South America,
 222,El Salvador,Salvadoran|Salvadorean|Salvadorian,North America,
 231,Ethiopia,Ethiopian,Africa,
 232,Eritrea,Eritrean,Africa,
@@ -69,7 +69,7 @@ id,names,tags,continent,parent
 328,Guyana,Guyanese,South America,
 332,Haiti,Haitian,North America,
 340,Honduras,Honduran,North America,
-348,Hungary,Hungarian|Magyar,Europe,
+348,Hungary,Hungarian,Europe,
 352,Iceland,Icelandic,Europe,
 356,India,Indian,Asia,
 360,Indonesia,Indonesian,Asia,
@@ -102,14 +102,14 @@ id,names,tags,continent,parent
 478,Mauritania,Mauritanian,Africa,
 480,Mauritius,Mauritian,Africa,
 484,Mexico,Mexican,North America,
-492,Monaco,Monacan|Monegasque,Europe,
-496,Mongolia,Mongolian|Mongol,Asia,
+492,Monaco,Monacan|Monégasque,Europe,
+496,Mongolia,Mongolian,Asia,
 499,Montenegro,Montenegrin,Europe,
 504,Morocco,Moroccan,Africa,
 508,Mozambique,Mozambican,Africa,
 512,Oman,Omani,Asia,
 516,Namibia,Namibian,Africa,
-520,Nauru,Nauruan|dei-Naoero,Oceania,
+520,Naoero|Nauru,Nauruan|dei-Naoero,Oceania,
 524,Nepal,Nepalese|Nepali,Asia,
 528,Netherlands,Dutch,Europe,
 548,Vanuatu,Ni-Vanuatu|Vanuatuan,Oceania,
@@ -128,7 +128,7 @@ id,names,tags,continent,parent
 585,Palau,Palauan,Oceania,
 586,Pakistan,Pakistani,Asia,
 591,Panama,Panamanian,North America,
-598,Papua New Guinea,Papua New Guinean|Papuan,Oceania,
+598,Papua New Guinea,Papua New Guinean,Oceania,
 600,Paraguay,Paraguayan,South America,
 604,Peru,Peruvian,South America,
 616,Poland,Polish,Europe,
@@ -136,13 +136,13 @@ id,names,tags,continent,parent
 634,Qatar,Qatari,Asia,
 642,Romania,Romanian,Europe,
 643,Russia,Russian,Europe,
-646,Rwanda,Rwandan|Banyarwanda,Africa,
+646,Rwanda,Rwandan,Africa,
 659,Saint Kitts and Nevis|St Kitts and Nevis,Kittitian|Nevisian,North America,
 662,Saint Lucia,Saint Lucian,North America,
 670,Saint Vincent and the Grenadines,Vincentian,North America,
 682,Saudi Arabia,Saudi|Saudi Arabian,Asia,
 686,Senegal,Senegalese,Africa,
-688,Serbia,Serb|Serbian,Europe,
+688,Serbia,Serbian,Europe,
 690,Seychelles,Seychellois,Africa,
 694,Sierra Leone,Sierra Leonean,Africa,
 702,Singapore,Singaporean,Asia,
@@ -152,11 +152,11 @@ id,names,tags,continent,parent
 706,Somalia,Somali,Africa,
 710,South Africa,South African,Africa,
 716,Zimbabwe,Zimbabwean,Africa,
-724,Spain,Spanish|Spainiard,Europe,
+724,Spain,Spanish|Spaniard,Europe,
 882,Samoa,Samoan,Oceania,
 729,Sudan,Sudanese,Africa,
 740,Suriname,Surinamese,South America,
-748,Eswatini,Swazi|Swati|Liswati|Emaswati,Africa,
+748,Eswatini|Swaziland,Swazi|Liswati|Emaswati,Africa,
 752,Sweden|Sverige,Swedish|Svensk,Europe,
 756,Switzerland,Swiss,Europe,
 760,Syria,Syrian,Asia,
@@ -176,7 +176,7 @@ id,names,tags,continent,parent
 804,Ukraine,Ukrainian,Europe,
 818,Egypt,Egyptian,Africa,
 826,United Kingdom|UK|Great Britain|England|Wales|Scotland|Northern Ireland,British|English|Welsh|Scottish|Northern Irish,Europe,
-854,Burkina Faso,Burkinese|Burkinabe,Africa,
+854,Burkina Faso,Burkinese|Burkinabè,Africa,
 104,Myanmar|Burma,Burmese,Asia,
 858,Uruguay,Uruguayan,South America,
 860,Uzbekistan,Uzbek|Uzbekistani,Asia,
@@ -186,24 +186,24 @@ id,names,tags,continent,parent
 426,Lesotho,Basotho|Mosotho|Lesothian,Africa,
 140,Central African Republic,Central African,Africa,
 728,South Sudan,South Sudanese,Africa,
-384,Côte d'Ivoire|Cote d'Ivoire|Cote Divoire|Ivory Coast,Ivorian,Africa,
-678,São Tomé and Príncipe|Sao Tome and Principe,Sao Tomean|São Toméan,Africa,
+384,Côte d'Ivoire|Cote Divoire|Ivory Coast,Ivorian,Africa,
+678,São Tomé and Príncipe,São Toméan,Africa,
 226,Equatorial Guinea,Equatorial Guinean|Equatoguinean,Africa,
 304,Greenland,Greenlander|Greenlandic,North America,208
 10,Antarctica,Antarctican,Antarctica,
-732,Western Sahara,West Saharan|Sahrawi|Saharawi,Africa,
+732,Western Sahara,Western Saharan|Sahrawi|Saharawi,Africa,
 624,Guinea-Bissau,Guinea-Bissauan,Africa,
 376,Israel,Israeli,Asia,
 417,Kyrgyzstan,Kyrgyz|Kyrgyzstani|Kirgiz|Kirghiz,Asia,
 275,Palestine,Palestinian,Asia,
 630,Puerto Rico,Puerto Rican,North America,840
-248,Åland|Aland,Alander,Europe,246
+248,Åland,Ålander,Europe,246
 626,Timor-Leste|East Timor,Timorese,Asia,
 234,Faroe Islands,Faroese,Europe,208
 344,Hong Kong,Hongkonger|Hong Konger|Hongkongese,Asia,156
 96,Brunei,Bruneian,Asia,
 904,Kosovo,Kosovar|Kosovan,Europe,
-901,Northern Cyprus|North Cyprus,Northern Cypriot|Turkish Cypriot,Asia,
+901,Northern Cyprus|North Cyprus,Northern Cypriot,Asia,
 905,Somaliland,Somalilander,Africa,
 540,New Caledonia,New Caledonian,Oceania,250
 674,San Marino,Sammarinese,Europe,
@@ -213,10 +213,10 @@ id,names,tags,continent,parent
 60,Bermuda,Bermudian,North America,826
 92,British Virgin Islands|BVI,British Virgin Islander,North America,826
 136,Cayman Islands,Caymanian,North America,826
-531,Curaçao|Curacao|Kòrsou|Korsou,Curaçaoan|Curacaoan,North America,528
+531,Curaçao|Kòrsou,Curaçaoan,North America,528
 238,Falkland Islands|Islas Malvinas|Malvinas,Falkland Islander,South America,826
-258,French Polynesia|Polynésie française|Polynesie francaise|Tahiti|Fenua Mā'ohi,French Polynesian|Tahitian,Oceania,250
-316,Guam|Guåhan|Guahan,Guamanian,Oceania,840
+258,French Polynesia|Polynésie française|Tahiti|Fenua Mā'ohi,French Polynesian|Tahitian,Oceania,250
+316,Guam|Guåhan,Guamanian,Oceania,840
 831,Guernsey,Guernseyman|Guernseywoman,Europe,826
 833,Isle of Man|Mannin,Manx,Europe,826
 832,Jersey|Jèrri,Jerseyman|Jerseywoman,Europe,826
@@ -224,18 +224,18 @@ id,names,tags,continent,parent
 500,Montserrat,Montserratian,North America,826
 580,Northern Mariana Islands,Northern Mariana Islander,Oceania,840
 654,"Saint Helena, Ascension and Tristan da Cunha|Saint Helena|St Helena|St. Helena",Saint Helenian|Tristanian,Africa,826
-652,Saint Barthélemy|Saint Barthelemy|St Barts|St. Barts|Saint Barth,Saint Barthélemois,North America,250
+652,Saint Barthélemy,Saint Barthélemois,North America,250
 663,Saint Martin|Saint-Martin|French Saint Martin,Saint Martinois,North America,250
 666,Saint Pierre and Miquelon|Saint-Pierre-et-Miquelon|St Pierre and Miquelon,Saint-Pierrais|Miquelonnais,North America,250
 534,Sint Maarten|Dutch Sint Maarten,Sint Maartener,North America,528
 796,Turks and Caicos Islands|Turks and Caicos,Turks and Caicos Islander,North America,826
 850,US Virgin Islands|U.S. Virgin Islands|United States Virgin Islands|USVI,US Virgin Islander,North America,840
 876,Wallis and Futuna|Wallis-et-Futuna,Wallisian|Futunan,Oceania,250
-254,French Guiana|Guyane française|Guyane francaise|Guyane,French Guianese,South America,250
-312,Guadeloupe|Gwadloup,Guadeloupean|Guadeloupéen|Guadeloupeen,North America,250
+254,French Guiana|Guyane française|Guyane,French Guianese|Guyanais,South America,250
+312,Guadeloupe|Gwadloup,Guadeloupean|Guadeloupéen,North America,250
 474,Martinique|Matinik,Martinican|Martiniquais,North America,250
 175,Mayotte|Maore,Mahoran|Mahorais,Africa,250
-638,Réunion|Reunion|La Réunion|La Reunion,Réunionnais|Reunionnais|Reunionese,Africa,250
+638,Réunion|La Réunion,Réunionnais|Reunionese,Africa,250
 535,Caribbean Netherlands|Bonaire|Saba|Sint Eustatius|Statia|BES Islands,Bonairean|Sabaan|Statian,North America,528
 162,Christmas Island,Christmas Islander,Asia,36
 166,Cocos (Keeling) Islands|Cocos Islands|Keeling Islands,Cocos Islander|Cocos Malay,Asia,36
@@ -243,5 +243,5 @@ id,names,tags,continent,parent
 772,Tokelau,Tokelauan,Oceania,554
 612,Pitcairn Islands|Pitcairn,Pitcairn Islander|Pitkern,Oceania,826
 744,Svalbard and Jan Mayen|Svalbard|Spitsbergen|Jan Mayen,Svalbardian,Europe,578
-336,Vatican City|Vatican|Holy See,Vatican,Europe,0
-86,Chagos Archipelago|Chagos|Chagos Islands|British Indian Ocean Territory|Archipel des Chagos,Chagossian|BIOT|Diego Garcia|Ilois|Îlois,Africa,826
+336,Vatican City|Holy See,Vatican,Europe,0
+86,Chagos Archipelago|Chagos|Chagos Islands|British Indian Ocean Territory|Archipel des Chagos,Chagossian|BIOT|Diego Garcia|Îlois,Africa,826
