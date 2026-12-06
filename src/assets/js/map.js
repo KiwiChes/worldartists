@@ -805,7 +805,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
       
         currentPage = 1;
         itemsPerPage = 5;
-        artists = countryCount[d.id]; // Your artists data goes here
+        artists = countryCount[d.id].slice().sort((a, b) => (Number(b.playcount) || 0) - (Number(a.playcount) || 0) || a.artist.localeCompare(b.artist));
         d3.select("#details").append("div").attr("id", "top-artist-list-container");
 
         d3.select("#top-artist-list-container").append("ol").attr("id", "top-artist-list").attr("aria-labelledby", "top-artist-list-heading");
