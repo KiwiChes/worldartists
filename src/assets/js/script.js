@@ -28,6 +28,14 @@ var CACHED_NO_COUNTRIES_PROMISE = localforage.getItem("no_countries").then(val =
 var USER_TAGS = []; // JSON.parse(window.localStorage.user_tags || "[]");
 var CACHED_USERS = JSON.parse(window.localStorage.cached_users || "{}");
 var SESSION = {};
+const libraryRefreshKey = "worldartists.refresh-library";
+
+// One-shot refresh: keep the saved map and geographic cache until the new library is loaded.
+function refreshExplrLibrary() {
+    if (!loadingReady || !SESSION.name) return;
+    window.sessionStorage.setItem(libraryRefreshKey, SESSION.name);
+    window.location.reload();
+}
 
 
 function clearExplrCache() {
@@ -101,6 +109,8 @@ script.localCountriesChanged = function() {
         maxPage;
     var count = 0;
     var tries = 0;
+    var refreshingLibrary = false;
+    const seenLibraryArtists = new Set();
     var randomcountrylist = ["Malawi", "Malaysia", "Peru", "Sierra Leone", "Trinidad & Tobago", "Greece", "Laos", "Iran", "Haiti", "Nicaragua", "Mongolia", "Slovakia"];
 
     var getAllArtists = function () {
@@ -115,13 +125,13 @@ script.localCountriesChanged = function() {
             ],
             function (error, responseData) {
                 // Special case for unfortunate users
-                if (responseData === "") {
+                if (responseData === "" && !refreshingLibrary) {
                     console.error('Got empty string ("") as response, skipping page.')
                     currPage++;
                     getAllArtists();
                     return;
                 }
-                if (error || responseData.error) {
+                if (error || !responseData || responseData.error || !responseData.artists || !responseData.artists["@attr"] || !Array.isArray(responseData.artists.artist)) {
                     console.error("Error in getAllArtists, page " + currPage, error, responseData);
 
                     // Try again, but not forever
@@ -130,6 +140,13 @@ script.localCountriesChanged = function() {
 
                         // TODO: Show erorr message ;)
                     } else {
+                        if (refreshingLibrary) {
+                            if (confirm("Could not refresh the Last.fm library. Your saved map and local assignments are still intact.\n\nPress OK to retry, or Cancel to reopen the previous map.")) {
+                                window.sessionStorage.setItem(libraryRefreshKey, user);
+                            }
+                            window.location.reload();
+                            return;
+                        }
                         var refresh = confirm("Last.fm took too long to respond.\n\nPress OK to refresh the page and try again, or Cancel to use the page as it is.");
                         if (refresh) {
                             clearExplrCache().then(function () {
@@ -171,7 +188,10 @@ script.localCountriesChanged = function() {
                     a.url = newArtist.url;
 
                     STORED_ARTISTS[newArtist.name] = a;
-                    artistNames.push(newArtist.name);
+                    if (!seenLibraryArtists.has(newArtist.name)) {
+                        seenLibraryArtists.add(newArtist.name);
+                        artistNames.push(newArtist.name);
+                    }
                 })
                 saveToStorage("artists", STORED_ARTISTS);
                 // var n = count++;
@@ -419,7 +439,15 @@ script.localCountriesChanged = function() {
             }
         });
 
-        if (CACHED_USERS[user]) {
+        refreshingLibrary = window.sessionStorage.getItem(libraryRefreshKey) === user;
+        if (refreshingLibrary) window.sessionStorage.removeItem(libraryRefreshKey);
+
+        if (refreshingLibrary) {
+            // Rebuild only this library from fresh Last.fm pages. getCountries reuses
+            // STORED_ARTISTS.country and applies saved manual tags as usual.
+            countryCountObj = {};
+            getAllArtists();
+        } else if (CACHED_USERS[user]) {
             // TODO: use timestamp
             console.info("No new artists on last.fm!");
             countryCountObj = JSON.parse(window.localStorage.countryCountObj);
@@ -476,8 +504,8 @@ script.localCountriesChanged = function() {
 
         CACHED_USERS = {};
         CACHED_USERS[user] = new Date().getTime();
-        window.localStorage.cached_users = JSON.stringify(CACHED_USERS);
         window.localStorage.countryCountObj = JSON.stringify(countryCountObj);
+        window.localStorage.cached_users = JSON.stringify(CACHED_USERS);
     }
 
     // // Set theme

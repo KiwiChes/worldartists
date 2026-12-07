@@ -222,9 +222,14 @@
 				</div>
 				
 				<div class="button-group">
+                    <button aria-labelledby="refresh-library-button-label" type="button" id="refresh-library-button" class="change-button on-map-view no-select"
+                        onClick="refreshExplrLibrary()">
+                        <img src="assets/img/refresh.png" alt="" width="28" height="28">
+                    </button>
+                    <label id="refresh-library-button-label" class="button-group__label" for="refresh-library-button">Refresh library</label>
 					<button aria-labelledby="clear-cache-button-label" type="button" id="clear-cache-button" class="change-button on-map-view no-select"
-						onClick="clearExplrCache().then(()=>window.location.reload())">
-						<img src="assets/img/refresh.png" alt="" width="28" height="28">
+						onClick="if (script.canEditLocalCountries() &amp;&amp; confirm('Clear cached artist data and re-fetch geographic tags? Saved local assignments will be kept.')) clearExplrCache().then(()=>window.location.reload())">
+                        <span class="fa-solid fa-trash-can" aria-hidden="true" style="font-size: 22px;"></span>
 					</button>
 					<label id="clear-cache-button-label" class="button-group__label" for="clear-cache-button">Clear cached artists</label>
 					<button aria-labelledby="change-user-button-label" type="button" class="change-button on-map-view no-select" id="change-user-button" onclick="window.location.href='./'">
