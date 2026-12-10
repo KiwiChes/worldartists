@@ -799,6 +799,18 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
 
     if (countryCount[d.id]) { //Om landet vi klickat på har lyssnade artister.
 
+      d3.select("#cnameCont").append("div")
+        .attr("class", "playlist-link")
+        .append("button")
+        .attr("type", "button")
+        .attr("aria-label", "Export all artists from " + name + " as CSV")
+        .style("cursor", "pointer")
+        .text("Export country artists (CSV)")
+        .on("click", function () {
+          d3.event.stopPropagation();
+          utils.exportArtistsToCSV(d.id);
+        });
+
       d3.select("#details").append("h2")
         .html("<span>Your top artists tagged with </span>" + nameTags + "<span> or </span>" + tagTags + "<span>: </span>")
         .attr("class", "topartists-desc").attr("id", "top-artist-list-heading");

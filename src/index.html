@@ -241,7 +241,11 @@
 					<button aria-labelledby="export-button-label" type="button" id="export-button" class="change-button on-map-view no-select" onClick="utils.exportToCSV(countryCountObj)">
 						<img src="assets/img/file-export-solid.png" alt="" width="30" height="30" style="padding: 5px 0 0 5px;">
 					</button>
-					<label id="export-button-label" for="export-button" class="button-group__label">Export data (e)</label>
+					<label id="export-button-label" for="export-button" class="button-group__label">Export country totals (e)</label>
+                    <button aria-labelledby="export-artists-button-label" type="button" id="export-artists-button" class="change-button on-map-view no-select" onclick="utils.exportArtistsToCSV()">
+                        <i class="fa-solid fa-file-csv" aria-hidden="true" style="font-size: 26px; color: white"></i>
+                    </button>
+                    <label id="export-artists-button-label" for="export-artists-button" class="button-group__label">Export all artists (CSV)</label>
 					<button aria-labelledby="snapshot-button-label" type="button" id="snapshot-button" class="change-button on-map-view no-select"
 						onClick="screenshot.render();ga('send', 'event', 'Buttons', 'Take screenshot', 'test');">
 						<img src="assets/img/snapshot.png" alt="" width="32" height="32">
