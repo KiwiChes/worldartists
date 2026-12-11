@@ -181,8 +181,8 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
         if (!err && supplemental) Object.keys(supplemental).forEach(id => {
           if (!populationRecord(id)) populationRecords[id] = supplemental[id];
         });
-        populationStatus = available ? "World Bank · latest available data; territory estimates where needed."
-          : "World Bank data unavailable; only supplemental estimates are shown.";
+        populationStatus = available ? "World Bank - latest available data."
+          : "World Bank data unavailable; supplemental estimate.";
         syncPopulationControls();
         if (topo && filter === populationMode) redraw();
       });
@@ -942,7 +942,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
     //"Recommended"-heading
     d3.select("#recommendations")
     .append("h2")
-      .html("You may like: ")
+      .html("Other artists tagged for this country: ")
       .attr("id", "recom-heading")
       .attr("class", "topartists-desc");
     d3.select("#recommendations")
@@ -1231,7 +1231,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
           x = -(b[1][0] + b[0][0]) / 1.25;
           y = -(b[1][1] + b[0][1]) / 2;
           break;
-        case 554: //New Zeeland
+        case 554: //New Zealand
           k = 4;
           x = -(b[1][0] + b[0][0]) / 0.90;
           y = -(b[1][1] + b[0][1]) / 1.8;
@@ -1249,7 +1249,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
           break;
       }
 
-      //Landet är redan centrerat
+      //Country already centered
     } else {
       announcer.announce(`Left ${countryNames.find(c => c.id === d.id).name}`, "polite");
       x = -width / 2;
