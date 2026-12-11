@@ -87,7 +87,10 @@ var screenshot = {};
 				y: h - 40,
 			});
 
-			// Add explr.fm logo
+			if (window.map && map.getFilter && map.getFilter() === "population") {
+                drawCenteredText({string: map.getPopulationSettingsLabel(),font:"13px Didact Gothic",y:h-20});
+            }
+            // Add explr.fm logo
 			ctx.restore();
 			ctx.drawImage(explrLogo, w - 130, h - 60, 100, 36);
 

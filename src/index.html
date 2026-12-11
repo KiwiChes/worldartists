@@ -207,6 +207,27 @@
 			</div>
 
 			<div id="controls" role="group" aria-label="Explr.fm controls">
+                <section id="population-controls" class="on-map-view" hidden aria-label="Population-adjusted score settings">
+                    <details open>
+                        <summary>Population-adjusted score</summary>
+                        <p class="population-help">Compare musical exploration relative to population. Artists measure breadth; scrobbles measure listening activity, not listening time.</p>
+                        <label for="population-weight">Artist / scrobble balance <output id="population-weight-value"></output></label>
+                        <input id="population-weight" type="range" min="0" max="100" step="5" value="60">
+                        <label for="population-exponent">Population influence <output id="population-exponent-value"></output></label>
+                        <input id="population-exponent" type="range" min="0" max="1" step="0.05" value="0.75">
+                        <div class="population-endpoints"><span>None</span><span>Per capita</span></div>
+                        <details>
+                            <summary>Advanced settings</summary>
+                            <label for="population-floor">Minimum effective population</label>
+                            <select id="population-floor"><option value="1">None</option><option value="10000">10,000</option><option value="100000" selected>100,000</option><option value="1000000">1 million</option></select>
+                            <label for="population-divisor">Scrobbles per artist-equivalent <output id="population-divisor-value"></output></label>
+                            <input id="population-divisor" type="range" min="1" max="50" step="1" value="10">
+                        </details>
+                        <button type="button" id="population-reset">Reset defaults</button>
+                        <p id="population-status" role="status"></p>
+                        <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">Population data source</a>
+                    </details>
+                </section>
 				<div class="button-group" >
 					<div role="search" style="display: flex; align-items: center; gap: 4px;">
 						<button aria-labelledby="search-button-label" type="button" aria-expanded="false" id="search-button" class="change-button on-map-view no-select" aria-haspopup="true">

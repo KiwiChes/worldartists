@@ -66,6 +66,7 @@
     [
       { value: 'artists', label: 'Most artists' },
       { value: 'scrobbles', label: 'Most scrobbles' },
+      { value: 'population', label: 'Population-adjusted score' },
       { value: 'alpha', label: 'A–Z' }
     ].forEach(opt => {
       const option = document.createElement('option');
@@ -166,6 +167,8 @@
           countriesToShow = sortCountriesByArtists(countriesToShow);
         } else if (currentSort === 'scrobbles') {
           countriesToShow = sortCountriesByScrobbles(countriesToShow);
+        } else if (currentSort === 'population') {
+          countriesToShow = countriesToShow.slice().sort((a,b) => (map.getPopulationScore(b.id) ?? -1) - (map.getPopulationScore(a.id) ?? -1));
         } else {
           countriesToShow = sortCountriesAlpha(countriesToShow);
         }
@@ -185,6 +188,8 @@
           if (currentSort === 'scrobbles') {
             const nScrobbles = getCountryScrobbles(country);
             countSpan.textContent = nScrobbles.toLocaleString() + ' scrobbles';
+          } else if (currentSort === 'population') {
+            countSpan.textContent = populationScoreModel.format(map.getPopulationScore(country.id));
           } else {
             const nArtists = getCountryArtistCount(country);
             countSpan.textContent = nArtists + ' artists';
@@ -246,6 +251,8 @@
   button.addEventListener('click', function() {
     if (!window.map || !window.map.countryNames) return;
     const grouped = groupByContinent(window.map.countryNames);
+    if (map.getFilter() === 'population') currentSort = 'population';
+    else if (currentSort === 'population') currentSort = 'artists';
     lastFocusedTabIndex = 0;
     tabRefs = [];
     panelRefs = [];

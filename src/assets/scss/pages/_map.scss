@@ -439,3 +439,23 @@ dialog {
 
 
 }
+#population-controls {
+    position: fixed; top: 1rem; left: 3%; width: 290px;
+    max-width: calc(100vw - 100px); max-height: 55vh; overflow-y: auto;
+    box-sizing: border-box; padding: 12px; border: 1px solid var(--borderSecondary);
+    border-radius: 6px; background: var(--backgroundSecondary); color: var(--textPrimary);
+    font-size: 14px; z-index: 2;
+    &[hidden] { display: none !important; }
+    summary { cursor: pointer; font-weight: 600; }
+    label { display: block; margin: 8px 0 2px; }
+    output { display: block; font-size: 12px; }
+    input[type=range] { width: 100%; margin: 4px 0; accent-color: var(--themeColorDark); }
+    select, button { color: var(--textPrimary); background: var(--backgroundInput); border: 1px solid var(--border); padding: 4px; }
+    button { margin-top: 8px; cursor: pointer; }
+    .population-help, #population-status { font-size: 12px; line-height: 1.35; margin: 6px 0; }
+    .population-endpoints { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 8px; }
+}
+@media (max-width: 600px) {
+    #population-controls { max-height: 38vh; padding: 8px; font-size: 12px; }
+    #filter { font-size: 12px; }
+}

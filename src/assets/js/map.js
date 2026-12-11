@@ -4,6 +4,7 @@ api/lastfm.js
 script.js
 aria-announcer.js
 keyboard-mode.js
+population-score.js
 */
 var map = {};
 //White theme default:
@@ -96,7 +97,95 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
   d3.select(window).on("resize", throttle);
 
   var doThrottle = false;
-  var filter = "artists"; // filter by artists or plays
+  var filter = "artists"; // artists, scrobbles, population
+  const populationMode = "population";
+  const modeNames = {artists:"artists", scrobbles:"scrobbles", population:"Population-adjusted score"};
+  const modeOrder = ["artists","scrobbles",populationMode];
+  const populationRecords = {};
+  let populationStatus = "Loading population data…";
+  let populationSettings = populationScoreModel.settings();
+  try { populationSettings = populationScoreModel.settings(JSON.parse(localStorage.getItem("worldartists.populationSettings"))); } catch (error) {}
+  function populationRecord(id) {
+    const r = populationRecords[String(id)];
+    return r && Number.isFinite(r.population) && r.population > 0 ? r : null;
+  }
+  function adjustedScore(id) {
+    const r = populationRecord(id);
+    return populationScoreModel.score(countryCount[id] ? countryCount[id].length : 0,
+      getCountryPlaycount({id:id}), r ? r.population : null, populationSettings);
+  }
+  function populationColor(value) {
+    const t = populationScoreModel.tier(value);
+    return t < 0 ? "#888888" : colorArray[t + 1];
+  }
+  function populationDescription(id) {
+    const r = populationRecord(id);
+    return r ? "Population: " + numbersWithSpace(r.population) + " (" + (r.year || "year unverified") + ", " + r.source
+      + ") · Score: " + populationScoreModel.format(adjustedScore(id)) : "Population-adjusted score unavailable";
+  }
+  map.getPopulationScore = adjustedScore;
+  map.getPopulationRecord = populationRecord;
+  map.getFilter = function() { return filter; };
+  map.getPopulationSettingsLabel = function() {
+    const s = populationSettings;
+    return s.weight + "% artists / " + (100-s.weight) + "% scrobbles · exponent " + s.exponent
+      + " · floor " + numbersWithSpace(s.floor) + " · divisor " + s.divisor;
+  };
+  function cycleFilter() {
+    filter = modeOrder[(modeOrder.indexOf(filter)+1)%modeOrder.length];
+    if (topo) redraw();
+    announcer.announce("Map colored by " + modeNames[filter]);
+  }
+  function syncPopulationControls() {
+    const panel = document.getElementById("population-controls");
+    if (!panel) return;
+    panel.hidden = filter !== populationMode;
+    Object.keys(populationSettings).forEach(key => {
+      document.getElementById("population-" + key).value = populationSettings[key];
+      const output = document.getElementById("population-" + key + "-value");
+      if (output) output.textContent = key === "weight"
+        ? populationSettings.weight + "% artists / " + (100-populationSettings.weight) + "% scrobbles"
+        : key === "exponent" ? populationSettings.exponent.toFixed(2) : populationSettings[key];
+    });
+    document.getElementById("population-status").textContent = populationStatus;
+  }
+  function setPopulationSettings(input) {
+    populationSettings = populationScoreModel.settings(input);
+    try { localStorage.setItem("worldartists.populationSettings",JSON.stringify(populationSettings)); } catch (error) {}
+    syncPopulationControls();
+    if (topo && filter === populationMode) redraw();
+  }
+  function initPopulationControls() {
+    const panel = document.getElementById("population-controls");
+    if (!panel) return;
+    Object.keys(populationSettings).forEach(key => {
+      document.getElementById("population-" + key).addEventListener("input", function() {
+        const next = Object.assign({}, populationSettings);
+        next[key] = Number(this.value);
+        setPopulationSettings(next);
+      });
+    });
+    document.getElementById("population-reset").addEventListener("click", function() {
+      setPopulationSettings(populationScoreModel.defaults);
+    });
+    panel.addEventListener("keydown", function(event) { event.stopPropagation(); });
+    syncPopulationControls();
+  }
+  function loadPopulation() {
+    d3.json("assets/data/population.json", function(error,data) {
+      if (!error && data && data.records) Object.assign(populationRecords,data.records);
+      const available = Object.keys(populationRecords).length > 0;
+      d3.json("assets/data/population-overrides.json", function(err, supplemental) {
+        if (!err && supplemental) Object.keys(supplemental).forEach(id => {
+          if (!populationRecord(id)) populationRecords[id] = supplemental[id];
+        });
+        populationStatus = available ? "World Bank: latest available observation; approximate territory estimates where needed."
+          : "World Bank data unavailable; only supplemental estimates are shown.";
+        syncPopulationControls();
+        if (topo && filter === populationMode) redraw();
+      });
+    });
+  }
 
   var zoom = d3.behavior.zoom()
     .scaleExtent([1, MAX_ZOOM])
@@ -127,7 +216,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
 
   map.drawPlays = function() {
     filter = "scrobbles";
-    redraw();
+    if (topo) redraw();
   };
 
   let countryPlaylists; 
@@ -185,6 +274,11 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
   }
 
   function updateScale() {
+    if (filter === populationMode) {
+      mydomain = [0].concat(populationScoreModel.thresholds);
+      color = populationColor;
+      return;
+    }
     var max = -1;
     switch (filter) {
       case "artists":
@@ -213,18 +307,20 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
     //Remove decimals from domain
     var x = 0;
     var len = mydomain.length
-    while (x < len) {
+    while (filter !== populationMode && x < len) {
       mydomain[x] = Math.ceil(mydomain[x]);
       x++;
     };
 
     //Array of text
-    var legend_labels = [numbersWithSpace(mydomain[0]) + "", mydomain[1] + "-" + (mydomain[2] - 1), mydomain[2] + "-" + (mydomain[3] - 1), mydomain[3] + "-" + (mydomain[4] - 1), mydomain[4] + "-" + numbersWithSpace((mydomain[5] - 1)), numbersWithSpace(mydomain[5]) + "-" + numbersWithSpace((mydomain[6] - 1)), "> " + numbersWithSpace(mydomain[6])];
+    var legend_labels = filter === populationMode ? [] : [numbersWithSpace(mydomain[0]) + "", mydomain[1] + "-" + (mydomain[2] - 1), mydomain[2] + "-" + (mydomain[3] - 1), mydomain[3] + "-" + (mydomain[4] - 1), mydomain[4] + "-" + numbersWithSpace((mydomain[5] - 1)), numbersWithSpace(mydomain[5]) + "-" + numbersWithSpace((mydomain[6] - 1)), "> " + numbersWithSpace(mydomain[6])];
 
+    const legendValues = filter === populationMode ? [0,.000001,.3,1,3,10,30,null] : mydomain;
+    if (filter === populationMode) legend_labels = ["0","Positive <0.3","0.3–<1","1–<3","3–<10","10–<30","30+","No population data"];
     //Create Legend
     svg.select("g#legend").selectAll("g.legend").remove(); // need to remove for theme changing :(
     legend = svg.select("g#legend").selectAll("g.legend")
-      .data(mydomain);
+      .data(legendValues);
 
     //Color box sizes
     var ls_w = 20,
@@ -235,20 +331,23 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
     // Add legend filter text
     var text1 = svg.select("#filter-text")
       .attr("x", x)
-      .attr("y", height - y - mydomain.length * ls_h - 1.5 * ls_h)
-      .text("Number of ");
+      .attr("y", height - y - legendValues.length * ls_h - 1.5 * ls_h)
+      .text(filter === populationMode ? "" : "Number of ");
     var text2 = svg.select("#filter")
       .attr("x", x + text1[0][0].getComputedTextLength() + 5)
-      .attr("y", height - y - mydomain.length * ls_h - 1.5 * ls_h)
-      .text(filter);
-    text2.on("click", function() {
-      // Toggle filter method
-      filter = (filter === "artists" ? "scrobbles" : "artists");
-      redraw();
+      .attr("y", height - y - legendValues.length * ls_h - 1.5 * ls_h)
+      .text(modeNames[filter])
+      .attr("role","button").attr("tabindex","0")
+      .attr("aria-label","Color map by " + modeNames[filter] + ". Activate to change mode.");
+    text2.on("click",cycleFilter).on("keydown",function() {
+      if (d3.event.key === "Enter" || d3.event.key === " ") {
+        d3.event.preventDefault(); d3.event.stopPropagation(); cycleFilter();
+      }
     });
+    syncPopulationControls();
 
     var noCountryArtists = d3.select(".no-countries")
-      .style("bottom", (y + mydomain.length * ls_h + 1.5 * ls_h + 30) + "px"); // <<< magic numbers broo
+      .style("bottom", (y + legendValues.length * ls_h + 1.5 * ls_h + 30) + "px"); // <<< magic numbers broo
 
     var enter = legend.enter()
       .append("g")
@@ -268,12 +367,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
       .attr("x", x + 30)
       .attr("y", function(d, i) {
         return height - (i * ls_h) - ls_h - 4 - y;
-      });
-
-    legend.selectAll("text").data(mydomain)
-      .text(function(d, _, i) {
-        return legend_labels[i];
-      });
+      }).text(function(d,i) { return legend_labels[i]; });
   }
   //Variables for color legend
 
@@ -343,6 +437,8 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
   updateScale();
   updateDimensions();
   setup(width, height);
+  initPopulationControls();
+  loadPopulation();
   keyboardMode.init(zoom, move, width, height, MAX_ZOOM);
 
   function setup(width, height) {
@@ -393,7 +489,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
 
     var countries = topojson.feature(world, world.objects.countries).features;
 
-    countryNamesReady.then(() => { topo = countries; draw(topo, true); });
+    countryNamesReady.then(() => { topo = countries; if (Object.keys(countryCount).length) redraw(true); else draw(topo, true); });
 
   });
 
@@ -445,7 +541,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
         });
     }
     //Color countries
-    country.transition().style("fill", function(d) {
+    (filter === populationMode ? country.interrupt() : country.transition()).style("fill", function(d) {
       switch (filter) {
         case "artists":
           return countryCount[d.id] ? color(countryCount[d.id].length) :
@@ -453,6 +549,8 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
           //break;
         case "scrobbles":
           return color(getCountryPlaycount(d));
+        case populationMode:
+          return populationColor(adjustedScore(d.id));
       }
     })
 
@@ -479,7 +577,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
           .attr("style", "left:" + (mouse[0] + offsetL + 20) + "px;top:" + (
             mouse[1] +
             offsetT + 10) + "px")
-          .html(name + (countryCount[d.id] ? "<br>" + countryCount[d.id].length + " artists, " + numbersWithSpace(getCountryPlaycount(d)) + " scrobbles" : ""));
+          .html(name + (countryCount[d.id] ? "<br>" + countryCount[d.id].length + " artists, " + numbersWithSpace(getCountryPlaycount(d)) + " scrobbles" : "") + (filter === populationMode ? "<br>" + populationDescription(d.id).replace(/</g,"&lt;") : ""));
       })
       .on("mouseout", function(d, i) {
         tooltip.classed("hidden", true);
@@ -535,7 +633,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
     })
     updateScale();
     updateLegend();
-
+    d3.select("#population-country-detail").classed("hidden",filter !== populationMode).text(currentCountry && filter === populationMode ? populationDescription(currentCountry.id) : "");
     draw(topo, redrawMap);
   }
 
@@ -774,6 +872,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
         else return "No artists yet - Find new here<span aria-hidden> -></span>"
       })
 
+    d3.select("#cnameCont").append("div").attr("id","population-country-detail").classed("hidden",filter !== populationMode).text(filter === populationMode ? populationDescription(d.id) : "");
     let pl = countryPlaylists.find(c => c.name === name);
     let linkdiv = d3.select("#cnameCont")
       .append("div").attr("class", "playlist-link")
@@ -1355,11 +1454,7 @@ function getCountryCenter(countryTopoData) {
 
   map.dismissCenteredCountry = dismissCenteredCountry;
 
-  map.toggleFilter = function() {
-    filter = filter === "artists" ? "scrobbles" : "artists";
-    updateLegend();
-    redraw();
-  }
+  map.toggleFilter = cycleFilter;
 
   // Find the function that handles the zoom/fit behavior, likely something like:
   function fitToCountry(countryFeature) {
@@ -1451,7 +1546,7 @@ function getCountryCenter(countryTopoData) {
 
   // Add this to the public API section at the bottom of the file
   map.getColorDomain = function() {
-    return mydomain; // This is the array that defines the color thresholds
+    return filter === populationMode ? [0,1,Math.pow(Math.max(1,maxartists || 1),5/6)] : mydomain; // auditory feedback still measures artist density
   };
 
 })(window, document)

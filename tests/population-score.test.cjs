@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const m = require('../src/assets/js/population-score.js');
+assert.equal(m.score(100,200,1000000),68);
+assert.equal(m.score(30,1000,1000000),58);
+assert.equal(m.score(100,200,1000000,{weight:0}),20);
+assert.equal(m.score(100,200,1000000,{weight:100}),100);
+assert.equal(m.score(0,0,1000000),0);
+assert.equal(m.score(1,10,null),null);
+assert.equal(m.score(1,10,0),null);
+assert.equal(m.score(5,50,10),m.score(5,50,100000));
+assert.equal(m.score(5,50,90000000,{exponent:0}),5);
+assert.deepEqual([null,0,.001,.3,1,3,10,30,100].map(m.tier),[-1,0,1,2,3,4,5,6,6]);
+assert.equal(m.settings({weight:101}).weight,100);
+assert.equal(m.settings({weight:null}).weight,60);
+assert.equal(m.format(.001),'<0.01');
+console.log('Population score tests passed');
