@@ -102,7 +102,6 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
   const modeNames = {artists:"artists", scrobbles:"scrobbles", population:"Population-adjusted score"};
   const modeOrder = ["artists","scrobbles",populationMode];
   const populationRecords = {};
-  let populationStatus = "Loading population data…";
   let populationSettings = populationScoreModel.settings();
   try { populationSettings = populationScoreModel.settings(JSON.parse(localStorage.getItem("worldartists.populationSettings"))); } catch (error) {}
   function populationRecord(id) {
@@ -149,7 +148,6 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
         ? populationSettings.weight + "% artists / " + (100-populationSettings.weight) + "% scrobbles"
         : key === "exponent" ? populationSettings.exponent.toFixed(2) : populationSettings[key];
     });
-    document.getElementById("population-status").textContent = populationStatus;
   }
   function setPopulationSettings(input) {
     populationSettings = populationScoreModel.settings(input);
@@ -176,13 +174,11 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
   function loadPopulation() {
     d3.json("assets/data/population.json", function(error,data) {
       if (!error && data && data.records) Object.assign(populationRecords,data.records);
-      const available = Object.keys(populationRecords).length > 0;
+      if (!Object.keys(populationRecords).length) console.warn("Population dataset unavailable; using supplemental records where available.");
       d3.json("assets/data/population-overrides.json", function(err, supplemental) {
         if (!err && supplemental) Object.keys(supplemental).forEach(id => {
           if (!populationRecord(id)) populationRecords[id] = supplemental[id];
         });
-        populationStatus = available ? (data.snapshot === "prototype" ? "Population estimates loaded · awaiting World Bank refresh." : "World Bank population data · territory estimates where needed.")
-          : "World Bank data unavailable; only supplemental estimates are shown.";
         syncPopulationControls();
         if (topo && filter === populationMode) redraw();
       });

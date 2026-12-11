@@ -210,24 +210,39 @@
 
 			<div id="controls" role="group" aria-label="Explr.fm controls">
                 <section id="population-controls" class="on-map-view" hidden aria-label="Population-adjusted score settings">
-                    <details open>
-                        <summary>Population-adjusted score</summary>
-                        <p class="population-help">Compare musical exploration relative to population.</p>
-                        <label for="population-weight">Artist / scrobble balance <output id="population-weight-value"></output></label>
-                        <input id="population-weight" type="range" min="0" max="100" step="5" value="60">
-                        <label for="population-exponent">Population influence <output id="population-exponent-value"></output></label>
-                        <input id="population-exponent" type="range" min="0" max="1" step="0.05" value="0.75">
-                        <div class="population-endpoints"><span>None</span><span>Per capita</span></div>
-                        <details>
-                            <summary>Advanced settings</summary>
-                            <label for="population-floor">Minimum effective population</label>
-                            <select id="population-floor"><option value="1">None</option><option value="10000">10,000</option><option value="100000" selected>100,000</option><option value="1000000">1 million</option></select>
-                            <label for="population-divisor">Scrobbles per artist-equivalent <output id="population-divisor-value"></output></label>
-                            <input id="population-divisor" type="range" min="1" max="50" step="1" value="10">
-                        </details>
-                        <button type="button" id="population-reset">Reset defaults</button>
-                        <p id="population-status" role="status"></p>
-                        <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">Population data source</a>
+                    <details id="population-panel">
+                        <summary>Population settings</summary>
+                        <div class="population-panel-content">
+                            <p class="population-help">Compare musical exploration relative to population.</p>
+                            <div class="population-grid">
+                                <div class="population-field">
+                                    <label for="population-weight">Artist / scrobble balance <output id="population-weight-value"></output></label>
+                                    <input id="population-weight" type="range" min="0" max="100" step="5" value="60">
+                                </div>
+                                <div class="population-field">
+                                    <label for="population-exponent">Population influence <output id="population-exponent-value"></output></label>
+                                    <input id="population-exponent" type="range" min="0" max="1" step="0.05" value="0.75">
+                                    <div class="population-endpoints"><span>None</span><span>Per capita</span></div>
+                                </div>
+                            </div>
+                            <details class="population-advanced">
+                                <summary>Advanced settings</summary>
+                                <div class="population-grid">
+                                    <div class="population-field">
+                                        <label for="population-floor">Minimum effective population</label>
+                                        <select id="population-floor"><option value="1">None</option><option value="10000">10,000</option><option value="100000" selected>100,000</option><option value="1000000">1 million</option></select>
+                                    </div>
+                                    <div class="population-field">
+                                        <label for="population-divisor">Scrobbles per artist-equivalent <output id="population-divisor-value"></output></label>
+                                        <input id="population-divisor" type="range" min="1" max="50" step="1" value="10">
+                                    </div>
+                                </div>
+                            </details>
+                            <div class="population-actions">
+                                <button type="button" id="population-reset">Reset defaults</button>
+                                <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">Population data source</a>
+                            </div>
+                        </div>
                     </details>
                 </section>
 				<div class="button-group" >
