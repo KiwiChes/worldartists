@@ -120,8 +120,10 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
   }
   function populationDescription(id) {
     const r = populationRecord(id);
-    return r ? "Population: " + numbersWithSpace(r.population) + " (" + (r.year || "year unverified") + ", " + r.source
-      + ") · Score: " + populationScoreModel.format(adjustedScore(id)) : "Population-adjusted score unavailable";
+    if (!r) return "Population unavailable";
+    const reference = r.year ? " (" + r.year + ")" : " (est.)";
+    return "Population: " + r.population.toLocaleString() + reference
+      + " · Score: " + populationScoreModel.format(adjustedScore(id));
   }
   map.getPopulationScore = adjustedScore;
   map.getPopulationRecord = populationRecord;
@@ -179,7 +181,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
         if (!err && supplemental) Object.keys(supplemental).forEach(id => {
           if (!populationRecord(id)) populationRecords[id] = supplemental[id];
         });
-        populationStatus = available ? "World Bank: latest available observation; approximate territory estimates where needed."
+        populationStatus = available ? "World Bank · latest available data; territory estimates where needed."
           : "World Bank data unavailable; only supplemental estimates are shown.";
         syncPopulationControls();
         if (topo && filter === populationMode) redraw();
@@ -346,8 +348,9 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
     });
     syncPopulationControls();
 
-    var noCountryArtists = d3.select(".no-countries")
-      .style("bottom", (y + legendValues.length * ls_h + 1.5 * ls_h + 30) + "px"); // <<< magic numbers broo
+    // Position the actual absolutely-positioned button above the legend heading.
+    d3.select(".no-countries__title")
+      .style("bottom", (window.innerHeight - height + y + legendValues.length * ls_h + 1.5 * ls_h + 20) + "px");
 
     var enter = legend.enter()
       .append("g")
