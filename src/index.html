@@ -9,12 +9,12 @@
 
 		<link rel="icon" type="image/png" href="assets/img/favicon.png">
 
-		<meta name="description" content="Explr is an interactive map for Last.fm users. Ever wondered where the artists you listen to come from? Or is there are any good bands from Mali? Wonder no more!"/>
-	    <meta name="keywords" content="Last.fm, explr.fm, music, map, world map, information visualization, Stockholm, KTH, Royal Institute of Technology, D3.js, student project, user experience, world music" />
-	    <meta name="author" content="Tommy Feldt, Daniel Molin, Anna Movin, Moa Bergsmark">
-	    <meta name="og:title" content="Explr.fm - Color the world">
-		<meta name="og:description" content="Explr is an interactive map for Last.fm users. Ever wondered where the artists you listen to come from? Or is there are any good bands from Mali? Wonder no more!">
-		<meta name="og:image" content="assets/img/explr-logo.png">
+		<meta name="description" content="A continuation of the now-defunct Explr project, by an ethnomusicology enthusiast. An interactive map for Last.fm users to see where the artists they listen to come from and encourage discovery."/>
+	    <meta name="keywords" content="Last.fm, explr.fm, music, map, world map, information visualization, D3.js, student project, user experience, world music, regional music, ethnomusicology" />
+	    <meta name="author" content="Original developers: Tommy Feldt, Daniel Molin, Anna Movin, Moa Bergsmark / Continued by: Chris Castel">
+	    <meta name="og:title" content="Explr.fm">
+		<meta name="og:description" content="An interactive map for Last.fm users to see where the artists they listen to come from and encourage discovery.">
+		<meta name="og:image" content="https://upload.wikimedia.org/wikipedia/commons/5/59/Berndivent.jpg">
 		<meta name="twitter:site" content="Explr.fm">
 		<meta name="twitter:image:alt" content="Explr.fm logo">
 
@@ -87,15 +87,13 @@
 					<div id="faqtext" class="hidden info" tabindex="0">
 						<h1 tabindex="-1">Frequently asked questions</h1>
 						<h2 >Q: So how does this work exactly?</h2>
-						<p>A: We fetch your entire Last.fm library and use the tags to determine where each artist you've listened to comes from. This is done by running the artist tags from Last.fm against a list of country names and <a href="https://en.wikipedia.org/wiki/Demonym">demonyms</a>. If an artist is tagged with more than one country, the most popular tag is used. </p>
-						<h2>Q: What the heck, France isn't in South America!</h2>
-						<p>A: Actually, French Guiana is in South America and <a href="https://en.wikipedia.org/wiki/French_Guiana">French Guiana is an overseas region of France</a>.</p>
+						<p>A: This apps queries your Last.fm library and uses artist tags to determine where each artist you've listened to comes from. This is done by running the artist tags from Last.fm against a list of country names and <a href="https://en.wikipedia.org/wiki/Demonym">demonyms</a>. If an artist is tagged with more than one country, the most popular tag is used. For some artists, due to the new Last.fm tag weighting, no country can be determined automatically.</p>
 						<h2>Q: Hey, Artist X isn't from country Y!</h2>
 						<p>A: An artist's associated country is determined by its user-generated tags on last.fm, and these are not always correct. Mistakes will often occur when there are more than one artist with the same name. It's a problem with the data that we can't do anything about.</p>
-						<h2>Q: What happened to the artist images?</h2>
-						<p>A: We miss them too! Last.fm removed all artist images from their API. Send us a message if you know some other way we might get images! </p>
+						<h2>Q: What about the ones that don't have a country?</h2>
+						<p>A: I've integrated a way to tag artists locally on your browser. This is in improvement to become a larger database-style repository.</p>
 						<h2>Q: Could you add a new feature or fix a bug?</h2>
-						<p>Sure, probably! Please <a href="https://github.com/mold/explr/issues">create an issue on our Github page</a> and we will have a look.</p>
+						<p>Will consider. I'm learning this as I go and getting help.</p>
 						<p class="details-p">Do you have any other questions or feedback? Send us an email at <a href="mailto:explr.fm@gmail.com">explr.fm@gmail.com</a> or check out our <a href="https://www.reddit.com/r/Music/comments/22n6t8/lastfm_user_heres_an_interactive_map_to_show_the/">reddit post</a>.</p>
 					</div>
 					<div id="a11ytext" class="hidden info" tabindex="0">
@@ -159,12 +157,16 @@
 					</div>
 					
 					<div id="made-by">
-						Made by 
+						Originally developed by 
 						<ul aria-label="Made by">
 							<li><a href="https://se.linkedin.com/pub/anna-movin/50/463/1a0" target="_blank">Anna</a></li>
 							<li><a href="https://se.linkedin.com/pub/daniel-molin/82/211/b75" target="_blank">Daniel</a></li>
 							<li><a href="https://se.linkedin.com/pub/moa-bergsmark/49/554/93a" target="_blank">Moa</a></li>
 							<li><a href="https://se.linkedin.com/in/tommyfeldt" target="_blank">Tommy</a></li>
+						</ul>
+						Continued project work by
+						<ul aria-label="Continued by">
+							<li>Chris</li>
 						</ul>
 					</div>
 
@@ -210,7 +212,7 @@
                 <section id="population-controls" class="on-map-view" hidden aria-label="Population-adjusted score settings">
                     <details open>
                         <summary>Population-adjusted score</summary>
-                        <p class="population-help">Compare musical exploration relative to population. Artists measure breadth; scrobbles measure listening activity, not listening time.</p>
+                        <p class="population-help">Compare musical exploration relative to population.</p>
                         <label for="population-weight">Artist / scrobble balance <output id="population-weight-value"></output></label>
                         <input id="population-weight" type="range" min="0" max="100" step="5" value="60">
                         <label for="population-exponent">Population influence <output id="population-exponent-value"></output></label>
@@ -314,9 +316,9 @@
 				<h1 id="no-countries__heading" tabindex="-1">Artists without a country</h1>
 				<button type="button" class="fa fa-close close" aria-label="Close artists without a country"></button>
 				<p>
-					Assign a country or territory locally, or correct an existing Last.fm assignment. Your assignments stay in this browser, survive map refreshes, and do not change tags on Last.fm.
+					Assign a country or territory locally, or correct an existing Last.fm assignment. Your assignments stay in your browser, survive map refreshes, and do not change tags on Last.fm. Add tags on Last.fm as well to help!
 				</p>
-				<p>Use the checkboxes to track your progress, or assign a country below. You can edit or remove saved local tags in the section at the bottom.</p>
+				<p>You can edit or remove saved local tags in the section at the bottom.</p>
 				<fieldset>
 					<legend>Sort by</legend>
 					<input type="radio" name="sort" id="sort-name" value="name">
