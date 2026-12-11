@@ -1,0 +1,1684 @@
+{
+  "indicator": "SP.POP.TOTL",
+  "records": {
+    "100": {
+      "approximate": true,
+      "population": 6433000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "104": {
+      "approximate": true,
+      "population": 54851000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "108": {
+      "approximate": true,
+      "population": 14390000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "112": {
+      "approximate": true,
+      "population": 9086000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "116": {
+      "approximate": true,
+      "population": 17848000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "12": {
+      "approximate": true,
+      "population": 47435000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "120": {
+      "approximate": true,
+      "population": 29879000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "124": {
+      "approximate": true,
+      "population": 41652000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "132": {
+      "approximate": true,
+      "population": 527326,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "136": {
+      "approximate": true,
+      "population": 75844,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "140": {
+      "approximate": true,
+      "population": 5513000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "144": {
+      "approximate": true,
+      "population": 21756000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "148": {
+      "approximate": true,
+      "population": 21004000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "152": {
+      "approximate": true,
+      "population": 19860000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "156": {
+      "approximate": true,
+      "population": 1406585000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "158": {
+      "approximate": true,
+      "population": 23400000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "16": {
+      "approximate": true,
+      "population": 46029,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "162": {
+      "approximate": true,
+      "population": 1700,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "166": {
+      "approximate": true,
+      "population": 600,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "170": {
+      "approximate": true,
+      "population": 53426000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "174": {
+      "approximate": true,
+      "population": 882847,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "175": {
+      "approximate": true,
+      "population": 320000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "178": {
+      "approximate": true,
+      "population": 6484000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "180": {
+      "approximate": true,
+      "population": 112832000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "184": {
+      "approximate": true,
+      "population": 15000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "188": {
+      "approximate": true,
+      "population": 5153000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "191": {
+      "approximate": true,
+      "population": 3876000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "192": {
+      "approximate": true,
+      "population": 10937000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "196": {
+      "approximate": true,
+      "population": 1371000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "20": {
+      "approximate": true,
+      "population": 82904,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "203": {
+      "approximate": true,
+      "population": 10887000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "204": {
+      "approximate": true,
+      "population": 14814000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "208": {
+      "approximate": true,
+      "population": 6009000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "212": {
+      "approximate": true,
+      "population": 65871,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "214": {
+      "approximate": true,
+      "population": 11520000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "218": {
+      "approximate": true,
+      "population": 18290000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "222": {
+      "approximate": true,
+      "population": 6366000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "226": {
+      "approximate": true,
+      "population": 1938000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "231": {
+      "approximate": true,
+      "population": 135472000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "232": {
+      "approximate": true,
+      "population": 3607000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "233": {
+      "approximate": true,
+      "population": 1366000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "234": {
+      "approximate": true,
+      "population": 54900,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "238": {
+      "approximate": true,
+      "population": 3500,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "24": {
+      "approximate": true,
+      "population": 39040000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "242": {
+      "approximate": true,
+      "population": 933154,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "246": {
+      "approximate": true,
+      "population": 5646000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "248": {
+      "approximate": true,
+      "population": 30000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "250": {
+      "approximate": true,
+      "population": 68720000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "254": {
+      "approximate": true,
+      "population": 310000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "258": {
+      "approximate": true,
+      "population": 282465,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "262": {
+      "approximate": true,
+      "population": 1184000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "266": {
+      "approximate": true,
+      "population": 2593000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "268": {
+      "approximate": true,
+      "population": 3936000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "270": {
+      "approximate": true,
+      "population": 2822000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "275": {
+      "approximate": true,
+      "population": 5414000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "276": {
+      "approximate": true,
+      "population": 83491000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "28": {
+      "approximate": true,
+      "population": 94209,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "288": {
+      "approximate": true,
+      "population": 35064000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "296": {
+      "approximate": true,
+      "population": 136488,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "300": {
+      "approximate": true,
+      "population": 10414000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "304": {
+      "approximate": true,
+      "population": 56831,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "308": {
+      "approximate": true,
+      "population": 117303,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "31": {
+      "approximate": true,
+      "population": 10247000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "312": {
+      "approximate": true,
+      "population": 380000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "316": {
+      "approximate": true,
+      "population": 168999,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "32": {
+      "approximate": true,
+      "population": 45851000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "320": {
+      "approximate": true,
+      "population": 18688000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "324": {
+      "approximate": true,
+      "population": 15100000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "328": {
+      "approximate": true,
+      "population": 835986,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "332": {
+      "approximate": true,
+      "population": 11906000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "336": {
+      "approximate": true,
+      "population": 800,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "340": {
+      "approximate": true,
+      "population": 11006000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "344": {
+      "approximate": true,
+      "population": 7499000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "348": {
+      "approximate": true,
+      "population": 9514000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "352": {
+      "approximate": true,
+      "population": 392404,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "356": {
+      "approximate": true,
+      "population": 1463866000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "36": {
+      "approximate": true,
+      "population": 27614000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "360": {
+      "approximate": true,
+      "population": 285721000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "364": {
+      "approximate": true,
+      "population": 92418000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "368": {
+      "approximate": true,
+      "population": 47021000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "372": {
+      "approximate": true,
+      "population": 5484000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "376": {
+      "approximate": true,
+      "population": 10123000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "380": {
+      "approximate": true,
+      "population": 58916000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "384": {
+      "approximate": true,
+      "population": 32712000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "388": {
+      "approximate": true,
+      "population": 2837000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "392": {
+      "approximate": true,
+      "population": 123367000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "398": {
+      "approximate": true,
+      "population": 20844000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "4": {
+      "approximate": true,
+      "population": 43844000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "40": {
+      "approximate": true,
+      "population": 9208000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "400": {
+      "approximate": true,
+      "population": 11521000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "404": {
+      "approximate": true,
+      "population": 57532000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "408": {
+      "approximate": true,
+      "population": 26571000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "410": {
+      "approximate": true,
+      "population": 51685000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "414": {
+      "approximate": true,
+      "population": 4865000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "417": {
+      "approximate": true,
+      "population": 7343000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "418": {
+      "approximate": true,
+      "population": 7873000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "422": {
+      "approximate": true,
+      "population": 5849000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "426": {
+      "approximate": true,
+      "population": 2363000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "428": {
+      "approximate": true,
+      "population": 1848000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "430": {
+      "approximate": true,
+      "population": 5731000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "434": {
+      "approximate": true,
+      "population": 7459000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "438": {
+      "approximate": true,
+      "population": 41024,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "44": {
+      "approximate": true,
+      "population": 403033,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "440": {
+      "approximate": true,
+      "population": 2889000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "442": {
+      "approximate": true,
+      "population": 686970,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "446": {
+      "approximate": true,
+      "population": 685900,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "450": {
+      "approximate": true,
+      "population": 32741000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "454": {
+      "approximate": true,
+      "population": 22216000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "458": {
+      "approximate": true,
+      "population": 35978000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "462": {
+      "approximate": true,
+      "population": 529676,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "466": {
+      "approximate": true,
+      "population": 25199000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "470": {
+      "approximate": true,
+      "population": 579704,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "474": {
+      "approximate": true,
+      "population": 350000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "478": {
+      "approximate": true,
+      "population": 5315000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "48": {
+      "approximate": true,
+      "population": 1600000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "480": {
+      "approximate": true,
+      "population": 1244000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "484": {
+      "approximate": true,
+      "population": 131947000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "492": {
+      "approximate": true,
+      "population": 38341,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "496": {
+      "approximate": true,
+      "population": 3569000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "498": {
+      "approximate": true,
+      "population": 2361000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "499": {
+      "approximate": true,
+      "population": 623129,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "50": {
+      "approximate": true,
+      "population": 175687000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "500": {
+      "approximate": true,
+      "population": 4400,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "504": {
+      "approximate": true,
+      "population": 38431000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "508": {
+      "approximate": true,
+      "population": 35632000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "51": {
+      "approximate": true,
+      "population": 3087000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "512": {
+      "approximate": true,
+      "population": 5495000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "516": {
+      "approximate": true,
+      "population": 3093000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "52": {
+      "approximate": true,
+      "population": 282623,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "520": {
+      "approximate": true,
+      "population": 12025,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "524": {
+      "approximate": true,
+      "population": 29618000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "528": {
+      "approximate": true,
+      "population": 18088000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "531": {
+      "approximate": true,
+      "population": 156263,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "533": {
+      "approximate": true,
+      "population": 108785,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "534": {
+      "approximate": true,
+      "population": 43923,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "535": {
+      "approximate": true,
+      "population": 30000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "540": {
+      "approximate": true,
+      "population": 295333,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "548": {
+      "approximate": true,
+      "population": 335169,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "554": {
+      "approximate": true,
+      "population": 5325000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "558": {
+      "approximate": true,
+      "population": 7008000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "56": {
+      "approximate": true,
+      "population": 11942000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "562": {
+      "approximate": true,
+      "population": 27918000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "566": {
+      "approximate": true,
+      "population": 237528000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "570": {
+      "approximate": true,
+      "population": 1800,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "574": {
+      "approximate": true,
+      "population": 2200,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "578": {
+      "approximate": true,
+      "population": 5611000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "580": {
+      "approximate": true,
+      "population": 43541,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "583": {
+      "approximate": true,
+      "population": 113683,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "584": {
+      "approximate": true,
+      "population": 36282,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "585": {
+      "approximate": true,
+      "population": 17663,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "586": {
+      "approximate": true,
+      "population": 255220000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "591": {
+      "approximate": true,
+      "population": 4571000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "598": {
+      "approximate": true,
+      "population": 10763000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "60": {
+      "approximate": true,
+      "population": 64555,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "600": {
+      "approximate": true,
+      "population": 7013000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "604": {
+      "approximate": true,
+      "population": 34577000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "608": {
+      "approximate": true,
+      "population": 116787000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "612": {
+      "approximate": true,
+      "population": 50,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "616": {
+      "approximate": true,
+      "population": 36436000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "620": {
+      "approximate": true,
+      "population": 10805000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "624": {
+      "approximate": true,
+      "population": 2250000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "626": {
+      "approximate": true,
+      "population": 1419000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "630": {
+      "approximate": true,
+      "population": 3185000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "634": {
+      "approximate": true,
+      "population": 2972000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "638": {
+      "approximate": true,
+      "population": 880000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "64": {
+      "approximate": true,
+      "population": 796682,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "642": {
+      "approximate": true,
+      "population": 19020000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "643": {
+      "approximate": true,
+      "population": 143513000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "646": {
+      "approximate": true,
+      "population": 14569000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "652": {
+      "approximate": true,
+      "population": 10000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "654": {
+      "approximate": true,
+      "population": 5000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "659": {
+      "approximate": true,
+      "population": 46922,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "660": {
+      "approximate": true,
+      "population": 15000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "662": {
+      "approximate": true,
+      "population": 180149,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "663": {
+      "approximate": true,
+      "population": 24941,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "666": {
+      "approximate": true,
+      "population": 6000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "670": {
+      "approximate": true,
+      "population": 99924,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "674": {
+      "approximate": true,
+      "population": 34109,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "678": {
+      "approximate": true,
+      "population": 240254,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "68": {
+      "approximate": true,
+      "population": 12582000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "682": {
+      "approximate": true,
+      "population": 36974000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "686": {
+      "approximate": true,
+      "population": 18932000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "688": {
+      "approximate": true,
+      "population": 6549000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "690": {
+      "approximate": true,
+      "population": 122730,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "694": {
+      "approximate": true,
+      "population": 8820000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "70": {
+      "approximate": true,
+      "population": 3140000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "702": {
+      "approximate": true,
+      "population": 6111000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "703": {
+      "approximate": true,
+      "population": 5414000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "704": {
+      "approximate": true,
+      "population": 101599000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "705": {
+      "approximate": true,
+      "population": 2131000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "706": {
+      "approximate": true,
+      "population": 19655000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "710": {
+      "approximate": true,
+      "population": 64747000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "716": {
+      "approximate": true,
+      "population": 16951000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "72": {
+      "approximate": true,
+      "population": 2562000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "724": {
+      "approximate": true,
+      "population": 49355000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "728": {
+      "approximate": true,
+      "population": 12189000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "729": {
+      "approximate": true,
+      "population": 51662000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "732": {
+      "approximate": true,
+      "population": 600000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "740": {
+      "approximate": true,
+      "population": 639850,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "744": {
+      "approximate": true,
+      "population": 2600,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "748": {
+      "approximate": true,
+      "population": 1256000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "752": {
+      "approximate": true,
+      "population": 10597000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "756": {
+      "approximate": true,
+      "population": 9092000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "76": {
+      "approximate": true,
+      "population": 212812000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "760": {
+      "approximate": true,
+      "population": 25620000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "762": {
+      "approximate": true,
+      "population": 10787000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "764": {
+      "approximate": true,
+      "population": 71620000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "768": {
+      "approximate": true,
+      "population": 8592000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "772": {
+      "approximate": true,
+      "population": 1500,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "776": {
+      "approximate": true,
+      "population": 103742,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "780": {
+      "approximate": true,
+      "population": 1368000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "784": {
+      "approximate": true,
+      "population": 11513000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "788": {
+      "approximate": true,
+      "population": 12349000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "792": {
+      "approximate": true,
+      "population": 85879000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "795": {
+      "approximate": true,
+      "population": 7619000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "796": {
+      "approximate": true,
+      "population": 46855,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "798": {
+      "approximate": true,
+      "population": 9492,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "8": {
+      "approximate": true,
+      "population": 2350000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "800": {
+      "approximate": true,
+      "population": 51385000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "804": {
+      "approximate": true,
+      "population": 38980000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "807": {
+      "approximate": true,
+      "population": 1821000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "818": {
+      "approximate": true,
+      "population": 118366000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "826": {
+      "approximate": true,
+      "population": 69487000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "831": {
+      "approximate": true,
+      "population": 64000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "832": {
+      "approximate": true,
+      "population": 105000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "833": {
+      "approximate": true,
+      "population": 84118,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "834": {
+      "approximate": true,
+      "population": 70546000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "84": {
+      "approximate": true,
+      "population": 422924,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "840": {
+      "approximate": true,
+      "population": 341785000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "850": {
+      "approximate": true,
+      "population": 103792,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "854": {
+      "approximate": true,
+      "population": 24075000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "858": {
+      "approximate": true,
+      "population": 3385000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "860": {
+      "approximate": true,
+      "population": 37053000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "862": {
+      "approximate": true,
+      "population": 28517000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "876": {
+      "approximate": true,
+      "population": 11000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "882": {
+      "approximate": true,
+      "population": 219306,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "887": {
+      "approximate": true,
+      "population": 41774000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "894": {
+      "approximate": true,
+      "population": 21914000,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "90": {
+      "approximate": true,
+      "population": 838645,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "901": {
+      "approximate": true,
+      "population": 380000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "904": {
+      "approximate": true,
+      "population": 1600000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "905": {
+      "approximate": true,
+      "population": 6000000,
+      "source": "Prototype supplemental estimate; reference year unverified",
+      "year": null
+    },
+    "92": {
+      "approximate": true,
+      "population": 39732,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    },
+    "96": {
+      "approximate": true,
+      "population": 466330,
+      "source": "Prototype snapshot (rounded World Bank table; individual reference years not reverified)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "year": 2025
+    }
+  },
+  "snapshot": "prototype"
+}

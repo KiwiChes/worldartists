@@ -121,7 +121,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
   function populationDescription(id) {
     const r = populationRecord(id);
     if (!r) return "Population unavailable";
-    const reference = r.year ? " (" + r.year + ")" : " (est.)";
+    const reference = r.approximate ? " (est.)" : r.year ? " (" + r.year + ")" : " (est.)";
     return "Population: " + r.population.toLocaleString() + reference
       + " · Score: " + populationScoreModel.format(adjustedScore(id));
   }
@@ -181,8 +181,8 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
         if (!err && supplemental) Object.keys(supplemental).forEach(id => {
           if (!populationRecord(id)) populationRecords[id] = supplemental[id];
         });
-        populationStatus = available ? "World Bank - latest available data."
-          : "World Bank data unavailable; supplemental estimate.";
+        populationStatus = available ? (data.snapshot === "prototype" ? "Population estimates loaded · awaiting World Bank refresh." : "World Bank population data · territory estimates where needed.")
+          : "World Bank data unavailable; only supplemental estimates are shown.";
         syncPopulationControls();
         if (topo && filter === populationMode) redraw();
       });
@@ -942,7 +942,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
     //"Recommended"-heading
     d3.select("#recommendations")
     .append("h2")
-      .html("Other artists tagged for this country: ")
+      .html("You may like: ")
       .attr("id", "recom-heading")
       .attr("class", "topartists-desc");
     d3.select("#recommendations")
@@ -1231,7 +1231,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
           x = -(b[1][0] + b[0][0]) / 1.25;
           y = -(b[1][1] + b[0][1]) / 2;
           break;
-        case 554: //New Zealand
+        case 554: //New Zeeland
           k = 4;
           x = -(b[1][0] + b[0][0]) / 0.90;
           y = -(b[1][1] + b[0][1]) / 1.8;
@@ -1249,7 +1249,7 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
           break;
       }
 
-      //Country already centered
+      //Landet är redan centrerat
     } else {
       announcer.announce(`Left ${countryNames.find(c => c.id === d.id).name}`, "polite");
       x = -width / 2;

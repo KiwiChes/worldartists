@@ -11,7 +11,6 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TARGET = ROOT / 'src/assets/data/population.json'
 API = 'https://api.worldbank.org/v2/'
-PREVIOUS = 'https://kiwiches.github.io/worldartists/assets/data/population.json'
 ISO = json.loads((ROOT / 'scripts/iso-population-ids.json').read_text(encoding='utf-8'))
 
 def request(url):
@@ -42,7 +41,7 @@ def validate(data):
     if len(rows) < 180 or not {'840','356','156','392','566'}.issubset(rows):
         raise ValueError('Incomplete population snapshot')
     for ident,row in rows.items():
-        if not ident.isdigit() or type(row.get('population')) is not int or row['population'] <= 0 or not 1900 <= int(row['year']) <= 2100:
+        if not ident.isdigit() or type(row.get('population')) is not int or row['population'] <= 0 or (not row.get('approximate') and (type(row.get('year')) is not int or not 1900 <= row['year'] <= 2100)):
             raise ValueError('Invalid population record: '+ident)
     return data
 
@@ -61,31 +60,22 @@ def fetch():
         if ident not in records or year > records[ident]['year']:
             records[ident] = {'population':value,'year':year,'source':'World Bank SP.POP.TOTL',
                               'url':'https://data.worldbank.org/indicator/SP.POP.TOTL?locations='+row['country']['id']}
-    return validate({'indicator':'SP.POP.TOTL','records':records})
+    return validate({'indicator':'SP.POP.TOTL','snapshot':'world-bank','records':records})
 
 def previous():
-    for loader in (lambda: json.loads(TARGET.read_text(encoding='utf-8')), lambda: request(PREVIOUS)):
-        try:
-            return validate(loader())
-        except Exception:
-            pass
-    return None
+    if not TARGET.exists():
+        return None
+    return validate(json.loads(TARGET.read_text(encoding='utf-8')))
 
 def main():
-    try:
-        data = fetch()
-        old = previous()
-        if old:
-            # Retain records that vanish temporarily or regress to older years.
-            for ident,row in old['records'].items():
-                if ident not in data['records'] or row['year'] > data['records'][ident]['year']:
-                    data['records'][ident] = row
-    except Exception as error:
-        print('World Bank refresh failed:',error,file=sys.stderr)
-        data = previous()
-        if data is None:
-            raise RuntimeError('No valid previous snapshot; aborting deployment') from error
-        print('Using previous valid snapshot',file=sys.stderr)
+    # Fetch first; on failure leave the committed snapshot untouched and fail the refresh job.
+    data = fetch()
+    old = previous()
+    if old:
+        for ident,row in old['records'].items():
+            current = data['records'].get(ident)
+            if current is None or (not row.get('approximate') and row['year'] > current['year']):
+                data['records'][ident] = row
     validate(data)
     text = json.dumps(data,sort_keys=True,ensure_ascii=False,indent=2)+'\n'
     if not TARGET.exists() or TARGET.read_text(encoding='utf-8') != text:
