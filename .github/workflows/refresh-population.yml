@@ -1,0 +1,39 @@
+name: Refresh population data
+
+on:
+  schedule:
+    - cron: '23 6 1 1,7 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: population-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: master
+      - name: Fetch and validate World Bank population data
+        run: python3 scripts/refresh_population.py
+      - name: Commit refreshed snapshot and request Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add src/assets/data/population.json
+          if git diff --cached --quiet; then
+            echo 'Population data unchanged; no deployment required.'
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh World Bank population snapshot'
+            git push origin HEAD:master
+            # Pushes using GITHUB_TOKEN do not trigger another push workflow.
+            gh workflow run npm-gulp.yml --ref master
+          fi
