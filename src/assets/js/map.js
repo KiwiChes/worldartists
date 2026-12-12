@@ -115,7 +115,8 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
   }
   function populationColor(value) {
     const t = populationScoreModel.tier(value);
-    return t < 0 ? "#888888" : colorArray[t + 1];
+    // Missing population records share the zero-score color, but retain an unavailable score.
+    return colorArray[Math.max(0, t) + 1];
   }
   function populationDescription(id) {
     const r = populationRecord(id);
@@ -313,8 +314,8 @@ window.addEventListener('wheel', function() { window.lastInputWasKeyboard = fals
     //Array of text
     var legend_labels = filter === populationMode ? [] : [numbersWithSpace(mydomain[0]) + "", mydomain[1] + "-" + (mydomain[2] - 1), mydomain[2] + "-" + (mydomain[3] - 1), mydomain[3] + "-" + (mydomain[4] - 1), mydomain[4] + "-" + numbersWithSpace((mydomain[5] - 1)), numbersWithSpace(mydomain[5]) + "-" + numbersWithSpace((mydomain[6] - 1)), "> " + numbersWithSpace(mydomain[6])];
 
-    const legendValues = filter === populationMode ? [0,.000001,.3,1,3,10,30,null] : mydomain;
-    if (filter === populationMode) legend_labels = ["0","Positive <0.3","0.3–<1","1–<3","3–<10","10–<30","30+","No population data"];
+    const legendValues = filter === populationMode ? [0,.000001,.3,1,3,10,30] : mydomain;
+    if (filter === populationMode) legend_labels = ["0","Positive <0.3","0.3–<1","1–<3","3–<10","10–<30","30+"];
     //Create Legend
     svg.select("g#legend").selectAll("g.legend").remove(); // need to remove for theme changing :(
     legend = svg.select("g#legend").selectAll("g.legend")
