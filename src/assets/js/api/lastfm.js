@@ -4,9 +4,10 @@ api.lastfm = {};
 api.lastfm.url = "https://ws.audioscrobbler.com/2.0/";
 
 (function (api) {
-    const storageKey = "worldartists.lastfm.key";
-    let key;
-    let prompted = false;
+    // Insert your Last.fm API key here (NOT the shared secret).
+    const LASTFM_API_KEY = "f62315f0bea880ff4d2a9794f01a94e6";
+    const key = LASTFM_API_KEY.trim();
+    let missingKeyAlerted = false;
     let keyRejected = false;
     let queue = [];
     let active = 0;
@@ -16,24 +17,17 @@ api.lastfm.url = "https://ws.audioscrobbler.com/2.0/";
     const maxActive = 24;
 
     function getKey() {
-        if (prompted) return key;
-        prompted = true;
-        try { key = window.sessionStorage.getItem(storageKey); } catch (e) {}
-        if (!key) {
-            key = (window.prompt("Enter your personal Last.fm API key (not the shared secret). It will be remembered for this browser tab.") || "").trim();
-            if (key) {
-                try { window.sessionStorage.setItem(storageKey, key); } catch (e) {}
-            }
+        if (!key && !missingKeyAlerted) {
+            missingKeyAlerted = true;
+            window.alert("Last.fm API key is not configured. Set LASTFM_API_KEY in src/assets/js/api/lastfm.js and redeploy.");
         }
-        if (!key) window.alert("An API key is required. Reload the page to enter your key.");
         return key;
     }
 
     function rejectKey() {
         if (keyRejected) return;
         keyRejected = true;
-        try { window.sessionStorage.removeItem(storageKey); } catch (e) {}
-        window.alert("Last.fm rejected your API key. Verify your key and API access, then reload to try again.");
+        window.alert("Last.fm rejected the configured API key. Verify LASTFM_API_KEY and API access, then redeploy if needed.");
     }
 
     function pump() {
